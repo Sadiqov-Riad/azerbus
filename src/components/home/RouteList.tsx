@@ -15,7 +15,7 @@ export default function RouteList({ routes = POPULAR_ROUTES }: { routes?: readon
       {routes.map(({ from, to }) => {
         const { distanceKm, durationMin, fromPrice, dailyDepartures } = routeSummary(from, to);
         return (
-          <li key={`${from}-${to}`} className="border-b border-ink-200">
+          <li key={`${from}-${to}`} className="reveal border-b border-ink-200">
             <Link
               to={routePath({ from, to })}
               viewTransition

@@ -48,6 +48,7 @@ export default function TripResults({ from, to, date, passengers }: TripResultsP
     setParams((current) => withTripView(current, { ...parseTripView(current), ...changes }), {
       replace: true,
       preventScrollReset: true,
+      viewTransition: true,
     });
 
   // Trips that have already left (or are about to) cannot be booked, so they are not listed.

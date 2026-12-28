@@ -65,6 +65,7 @@ export default function DateStrip({ from, to, selected, passengers }: DateStripP
               <Link
                 to={urlFor(date)}
                 preventScrollReset
+                viewTransition
                 aria-current={active ? 'date' : undefined}
                 className={cn(
                   'block rounded-md border px-3 py-2.5 text-center transition-colors',

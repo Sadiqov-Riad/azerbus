@@ -9,7 +9,9 @@ import PageMeta from '../components/layout/PageMeta';
 import SearchForm from '../components/search/SearchForm';
 import TripResults from '../components/trips/TripResults';
 import SectionHeading from '../components/ui/SectionHeading';
+import { ResultsSkeleton } from '../components/layout/PageSkeleton';
 import { useFormat } from '../hooks/useFormat';
+import { usePrerendered } from '../hooks/usePrerendered';
 import { useSearchForm } from '../hooks/useSearchForm';
 import { cn } from '../lib/cn';
 import { parseSearchParams, type SearchQuery } from '../lib/search';
@@ -25,6 +27,7 @@ export default function Tickets() {
   const [params] = useSearchParams();
   const query = parseSearchParams(params);
   const { from, to } = query;
+  const prerendered = usePrerendered();
   const hasSearch = from !== '' && to !== '' && from !== to;
 
   // Remount the form when the URL changes (date strip, reverse route, …) so it shows the new search.
@@ -44,7 +47,7 @@ export default function Tickets() {
           <button
             type="button"
             onClick={() => setEditedKey(formKey)}
-            className="flex w-full items-center justify-between gap-4 rounded-lg bg-surface p-4 text-left shadow-lift md:hidden"
+            className="vt-search flex w-full items-center justify-between gap-4 rounded-lg bg-surface p-4 text-left shadow-lift md:hidden"
           >
             <span className="min-w-0">
               <span className="block truncate text-lg font-bold text-ink-900">
@@ -69,9 +72,15 @@ export default function Tickets() {
         {hasSearch ? (
           <TripResults from={from} to={to} date={query.date} passengers={query.passengers} />
         ) : (
-          <div className="grid gap-8 lg:grid-cols-[24.5rem_minmax(0,1fr)] lg:gap-10">
+          <div className="grid gap-8 lg:grid-cols-[24.5rem_minmax(0,1fr)] lg:gap-10 searching:hidden">
             <SectionHeading title={t('tickets.start.title')} description={t('tickets.start.text')} />
             <RouteList />
+          </div>
+        )}
+        {/* The same HTML answers every search, so for one it shows an outline until JavaScript has the results. */}
+        {prerendered && (
+          <div className="hidden searching:block">
+            <ResultsSkeleton />
           </div>
         )}
       </Container>

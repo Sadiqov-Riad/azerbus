@@ -30,6 +30,7 @@ function hostingRules(): Plugin {
       const dist = join(server.config.root, server.config.build.outDir)
       server.middlewares.use((request, response, next) => {
         const path = decodeURIComponent((request.url ?? '/').split('?')[0])
+        if (path.startsWith('/assets/')) response.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
         if (/\.\w+$/.test(path) || path === '/' || existsSync(join(dist, `${path}.html`))) return next()
 
         const isBooking = /^\/(en|ru|az)\/booking\//.test(path)

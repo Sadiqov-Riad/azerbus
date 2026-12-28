@@ -77,6 +77,61 @@ test.describe('without JavaScript', () => {
   })
 })
 
+test.describe('while a page is loading', () => {
+  test.use({ serviceWorkers: 'block' })
+
+  test('its outline is shown, and the page takes over', async ({ page }) => {
+    await page.route('**/assets/Services-*.js', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1200))
+      await route.continue()
+    })
+    await page.goto('/en')
+    await page.getByRole('contentinfo').scrollIntoViewIfNeeded()
+    await page.evaluate(() => (document.querySelector('a[href="/en/services"]') as HTMLElement).click())
+    await expect(page.locator('main').getByRole('status')).toContainText('Loading')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Our services')
+    await expect(page.locator('.skeleton')).toHaveCount(0)
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
+
+  test('a booking shows an outline before any JavaScript has run', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL })
+    const page = await context.newPage()
+    await page.route('**/assets/*.js', () => {})
+    await page.goto('/en/booking/any', { waitUntil: 'commit' })
+    await expect(page.locator('[data-skeleton]')).toBeVisible()
+    await page.goto('/en/tickets?from=baku&to=ganja', { waitUntil: 'commit' })
+    await expect(page.locator('main .skeleton').first()).toBeVisible()
+    await context.close()
+  })
+})
+
+test('filters can be pressed quickly one after another', async ({ page }) => {
+  await page.goto('/en/tickets?from=baku&to=ganja')
+  for (const name of ['Standard', 'Comfort', 'Morning']) await page.getByRole('button', { name, exact: true }).click()
+  for (const name of ['Standard', 'Comfort', 'Morning']) {
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true')
+  }
+})
+
+test('the site and a bought ticket open without a connection', async ({ page, context }) => {
+  await page.goto('/en/account')
+  await page.getByRole('main').getByRole('button', { name: 'Sign in' }).click()
+  await page.getByRole('button', { name: 'Try the demo account' }).click()
+  // The files of the first visit are handed to the worker once the page has nothing else to do.
+  await expect
+    .poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (name) => (await (await caches.open(name)).keys()).length))).join()), { timeout: 15_000 })
+    .toMatch(/^(1[5-9]|[2-9]\d)$/)
+
+  await context.setOffline(true)
+  await page.goto('/en/tickets?from=baku&to=ganja')
+  await page.getByRole('link', { name: /^Select seats/ }).first().click()
+  await page.getByRole('button', { name: /^Seat .*, available$/ }).first().click()
+  await page.goto('/en/account')
+  await expect(page.getByRole('tab', { name: /Upcoming/ })).toBeVisible()
+})
+
 test('the theme follows the system until the visitor chooses one', async ({ page }) => {
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme)
   await page.emulateMedia({ colorScheme: 'dark' })

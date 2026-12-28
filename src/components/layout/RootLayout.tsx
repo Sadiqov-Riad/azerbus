@@ -1,14 +1,46 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Outlet, ScrollRestoration, useNavigation } from 'react-router-dom';
+import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router-dom';
+import { useSlowNavigation } from '../../hooks/useSlowNavigation';
+import { setTransitionScope } from '../../lib/viewTransition';
 import Footer from './Footer';
 import Navbar from './Navbar';
+import PageFallback from './PageFallback';
 import RouteFocus from './RouteFocus';
 
-/** Thin bar shown while the next page's code is loading; the current page stays usable meanwhile. */
+/** Thin bar shown while the next page's code is loading. */
 function NavigationProgress() {
   const { state } = useNavigation();
   if (state === 'idle') return null;
-  return <div aria-hidden className="fixed inset-x-0 top-0 z-[110] h-0.5 animate-pulse bg-route print:hidden" />;
+  return <div aria-hidden className="fixed inset-x-0 top-0 z-[110] h-0.5 origin-left animate-progress bg-route print:hidden" />;
+}
+
+/**
+ * The current page, or the outline of the next one when that takes a while. The current page is only hidden, so
+ * nothing typed into it is lost if the visitor changes their mind.
+ */
+function PageContent() {
+  const { pathname } = useLocation();
+  const slow = useSlowNavigation();
+  const shownPath = useRef(pathname);
+
+  useLayoutEffect(() => {
+    setTransitionScope(shownPath.current === pathname ? 'inside' : 'page');
+    shownPath.current = pathname;
+  });
+
+  useLayoutEffect(() => {
+    if (slow) window.scrollTo(0, 0);
+  }, [slow]);
+
+  return (
+    <>
+      {slow && <PageFallback pathname={slow} />}
+      <div hidden={slow !== null}>
+        <Outlet />
+      </div>
+    </>
+  );
 }
 
 export default function RootLayout() {
@@ -25,7 +57,7 @@ export default function RootLayout() {
       <NavigationProgress />
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-1 pt-(--nav-h) outline-none print:pt-0">
-        <Outlet />
+        <PageContent />
       </main>
       <Footer />
       <RouteFocus />

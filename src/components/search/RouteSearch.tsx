@@ -37,11 +37,11 @@ export default function RouteSearch({ title, initial, children }: RouteSearchPro
   const [firstRoute] = useState(routeKey);
 
   return (
-    <section className="-mt-(--nav-h) overflow-clip bg-sea pt-(--nav-h)">
+    <section className="vt-band -mt-(--nav-h) overflow-clip bg-sea pt-(--nav-h)">
       <Container className="grid grid-cols-1 gap-x-10 pt-6 pb-10 sm:pt-10 lg:grid-cols-[24.5rem_minmax(0,1fr)] lg:pb-14">
         <div className="relative z-10">
           {children}
-          <h1 className="text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-balance text-ink-900 sm:text-6xl lg:text-[3.4rem]">
+          <h1 className="vt-title text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-balance text-ink-900 sm:text-6xl lg:text-[3.4rem]">
             {title}
           </h1>
           <div className="mt-6 sm:mt-7">

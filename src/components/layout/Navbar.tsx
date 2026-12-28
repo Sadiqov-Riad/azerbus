@@ -98,7 +98,7 @@ export default function Navbar() {
                       <>
                         {t(link.label)}
                         {isActive && (
-                          <span className="absolute inset-x-3.5 bottom-0.5 h-[3px] bg-route" aria-hidden />
+                          <span className="vt-nav-line absolute inset-x-3.5 bottom-0.5 h-[3px] bg-route" aria-hidden />
                         )}
                       </>
                     )}
@@ -155,8 +155,8 @@ export default function Navbar() {
             <Container className="flex min-h-full flex-col gap-6 py-6">
               <nav aria-label={t('common.mainNavigation')}>
                 <ul className="space-y-1">
-                  {LINKS.map((link) => (
-                    <li key={link.to}>
+                  {LINKS.map((link, index) => (
+                    <li key={link.to} className="animate-rise" style={{ animationDelay: `${index * 45}ms` }}>
                       <NavLink
                         to={link.to}
                         viewTransition

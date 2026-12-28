@@ -14,7 +14,7 @@ export default function TripSummary({ trip, seats }: TripSummaryProps) {
   const { city, date, duration, price } = useFormat();
 
   return (
-    <aside className="rounded-lg bg-mist p-5 sm:p-6">
+    <aside className="vt-trip rounded-lg bg-mist p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-base font-bold text-ink-900">{t('booking.summary.title')}</h2>
         <ClassBadge busClass={trip.busClass} />

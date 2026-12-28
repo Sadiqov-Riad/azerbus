@@ -55,8 +55,16 @@ timetables are generated in the browser, bookings live in `localStorage`, and th
 - **A dark theme without a flash.** Components name a colour by its job, and the theme only changes the variables behind it. A
   few lines in the page head pick the theme before the first paint, and React hydrates the same HTML in both.
   See [`index.css`](src/index.css), [`theme.ts`](src/lib/theme.ts), [`ThemeToggle.tsx`](src/components/layout/ThemeToggle.tsx)
-- **Motion that explains.** A bus drives the chosen road on the map, pages cross-fade with the View Transitions API and the new
-  theme spreads from its button. It is almost all CSS, and it is off for visitors who ask for less motion.
+- **Motion that explains.** A bus drives the chosen road on the map. Between pages, the search panel turns into the search bar and a
+  trip card into the trip summary; sorted trips travel to their new places. It is the View Transitions API and CSS, and it is off
+  for visitors who ask for less motion.
+  See [`index.css`](src/index.css), [`viewTransition.ts`](src/lib/viewTransition.ts)
+- **Loading that is hard to notice.** A page starts loading when its link is pointed at, and the way of a purchase loads while the
+  browser is idle. If a page still takes longer than 120 ms, an outline of that very page holds its place.
+  See [`prefetch.ts`](src/lib/prefetch.ts), [`PageSkeleton.tsx`](src/components/layout/PageSkeleton.tsx)
+- **Tickets without a connection.** Files with a hash in their name are cached for good, pages always come from the network, and a small
+  service worker written by hand starts the app when there is none.
+  See [`sw.js`](public/sw.js), [`offline.ts`](src/lib/offline.ts)
 - **Time zones.** Departures are wall-clock times in Baku. Deadlines are the same for a visitor in New York or Tokyo.
   See [`dates.ts`](src/lib/dates.ts)
 - **Type-safe translations.** Keys are checked against the English catalogue, and tests compare keys, plural forms and
@@ -79,7 +87,7 @@ Median of at least three runs on the production build served locally, December 2
 | Unit, Vitest | Timetable, bookings, dates in several time zones, validation, translations |
 | Components, Testing Library | City field, seat map, dialog, and the whole purchase including a seat lost during payment |
 | Prerendering, Vitest | Every page has one main heading, its own title, a canonical address and working links |
-| Browser, Playwright | The purchase on desktop and phone, languages, 404, pages without JavaScript, accessibility checks with axe in both themes |
+| Browser, Playwright | The purchase on desktop and phone, languages, 404, pages without JavaScript, slow and missing connections, accessibility checks with axe in both themes |
 
 All of it runs in GitHub Actions on every pull request.
 

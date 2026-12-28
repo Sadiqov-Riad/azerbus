@@ -1,5 +1,6 @@
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useViewTransitionState } from 'react-router-dom';
 import { useFormat } from '../../hooks/useFormat';
 import { cn } from '../../lib/cn';
 import type { Trip } from '../../lib/trips';
@@ -22,13 +23,19 @@ export default function TripCard({ trip, seatsLeft, passengers }: TripCardProps)
   const { city, price, duration } = useFormat();
   const { pathname, search } = useLocation();
 
+  const booking = `/booking/${trip.id}?passengers=${passengers}`;
+  // While its booking opens, the card turns into the trip summary there. Otherwise it only keeps its place in the list.
+  const opening = useViewTransitionState(booking);
+
   const soldOut = seatsLeft === 0;
   const notEnough = !soldOut && seatsLeft < passengers;
   const unavailable = soldOut || notEnough;
 
   return (
     <article
+      style={opening ? undefined : { '--vt-name': `trip-${trip.id}` } as CSSProperties}
       className={cn(
+        opening ? 'vt-trip' : 'vt-item',
         'rounded-lg border border-ink-200 bg-surface transition-colors',
         soldOut ? 'bg-ink-50' : 'hover:border-ink-500',
       )}
@@ -99,7 +106,7 @@ export default function TripCard({ trip, seatsLeft, passengers }: TripCardProps)
             </Button>
           ) : (
             <LinkButton
-              to={`/booking/${trip.id}?passengers=${passengers}`}
+              to={booking}
               state={{ results: `${pathname}${search}` }}
               // Many cards share the same label, so give each link a distinguishing name.
               aria-label={`${t('tickets.select')}: ${trip.departure} – ${trip.arrival}`}

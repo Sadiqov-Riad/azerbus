@@ -8,7 +8,7 @@ export default function ServicesGrid() {
   return (
     <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map(({ key, icon }) => (
-        <li key={key}>
+        <li key={key} className="reveal">
           <ServiceCard
             icon={icon}
             title={t(`services.${key}.title`)}

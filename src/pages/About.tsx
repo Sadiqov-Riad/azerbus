@@ -67,7 +67,7 @@ export default function About() {
           <SectionHeading title={t('about.values.title')} />
           <ul className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map(({ key, icon }) => (
-              <li key={key}>
+              <li key={key} className="reveal">
                 <ServiceCard icon={icon} title={t(`about.values.${key}.title`)} description={t(`about.values.${key}.text`)} />
               </li>
             ))}

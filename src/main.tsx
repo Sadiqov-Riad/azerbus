@@ -6,6 +6,8 @@ import { setUpLanguage } from './i18n';
 import './index.css';
 import { detectLanguage } from './lib/languagePreference';
 import { languageFromPath, localizedPath, type Language } from './lib/languages';
+import { keepForOffline } from './lib/offline';
+import { prefetchOnIntent, prefetchWhenIdle } from './lib/prefetch';
 import { watchTheme } from './lib/theme';
 import { routes } from './routes';
 
@@ -48,8 +50,14 @@ async function start(language: Language) {
     document.head.querySelectorAll(PAGE_TAGS).forEach((tag) => tag.remove());
     document.documentElement.lang = language;
     delete root.dataset.renderedAt;
+    delete document.documentElement.dataset.searching;
     createRoot(root).render(app);
   }
+
+  prefetchOnIntent(routes, basename);
+  await prefetchWhenIdle(routes, basename);
+  // Vite serves the sources during development, and those change all the time.
+  if (import.meta.env.PROD) await keepForOffline();
 }
 
 watchTheme();

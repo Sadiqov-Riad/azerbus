@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuBan, LuCalendarX, LuTicket } from 'react-icons/lu';
 import SignInGate from '../components/auth/SignInGate';
@@ -17,6 +17,7 @@ import { useNow } from '../hooks/useNow';
 import { useToast } from '../hooks/useToast';
 import { bookingPhase, cancelBooking, canCancel, departureOf, type Booking, type BookingPhase } from '../lib/bookings';
 import { cn } from '../lib/cn';
+import { withTransition } from '../lib/viewTransition';
 
 const TABS: readonly BookingPhase[] = ['upcoming', 'past', 'cancelled'];
 
@@ -38,7 +39,8 @@ export default function Account() {
   const bookings = useBookings();
   const toast = useToast();
   const { city, date, price } = useFormat();
-  const [tab, setTab] = useState<BookingPhase>('upcoming');
+  const [tab, setTabState] = useState<BookingPhase>('upcoming');
+  const setTab = (next: BookingPhase) => withTransition(() => setTabState(next));
   // The target outlives the dialog so its text does not vanish while the dialog fades out.
   const [target, setTarget] = useState<Booking | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -108,11 +110,12 @@ export default function Account() {
                 tabIndex={tab === name ? 0 : -1}
                 onClick={() => setTab(name)}
                 className={cn(
-                  '-mb-px flex flex-col items-center justify-center gap-1 border-b-[3px] pb-2.5 text-[0.9375rem] font-semibold transition-colors sm:h-12 sm:flex-row sm:gap-2 sm:pb-0 sm:text-lg',
-                  tab === name ? 'border-route text-ink-900' : 'border-transparent text-ink-600 hover:text-ink-900',
+                  'relative -mb-px flex flex-col items-center justify-center gap-1 pb-[calc(0.625rem+3px)] text-[0.9375rem] font-semibold transition-colors sm:h-12 sm:flex-row sm:gap-2 sm:pb-0 sm:text-lg',
+                  tab === name ? 'text-ink-900' : 'text-ink-600 hover:text-ink-900',
                 )}
               >
                 {t(`account.tabs.${name}`)}
+                {tab === name && <span className="vt-tab-line absolute inset-x-0 bottom-0 h-[3px] bg-route" aria-hidden />}
                 <span
                   className={cn(
                     'rounded-full px-2 py-0.5 text-sm tabular-nums',
@@ -141,7 +144,7 @@ export default function Account() {
             ) : (
               <ul className="space-y-8">
                 {visible.map((booking) => (
-                  <li key={booking.id}>
+                  <li key={booking.id} className="vt-item" style={{ '--vt-name': `booking-${booking.id}` } as CSSProperties}>
                     <TicketCard booking={booking} />
                     {booking.status === 'confirmed' && tab === 'upcoming' && (
                       <div className="mt-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">

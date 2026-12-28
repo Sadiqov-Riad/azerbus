@@ -27,7 +27,7 @@ export default function SearchForm({ search, layout = 'bar', submitLabel }: Sear
       onSubmit={submit}
       noValidate
       aria-label={t('search.label')}
-      className={cn('rounded-lg bg-surface text-left shadow-lift', styles.form)}
+      className={cn('vt-search rounded-lg bg-surface text-left shadow-lift', styles.form)}
     >
       <div className={styles.fields}>
         <div className={styles.cities}>

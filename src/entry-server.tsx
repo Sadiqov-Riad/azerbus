@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router-dom';
 import App from './App';
+import ShellSkeleton from './components/layout/ShellSkeleton';
 import { setUpLanguage } from './i18n';
 import { localizedPath, SUPPORTED_LANGUAGES, type Language } from './lib/languages';
 import { alternatesOf, PUBLIC_PATHS, SITE_URL } from './lib/site';
@@ -49,6 +50,9 @@ export async function renderPage(language: Language, path: string): Promise<Rend
 export function renderStartPage(): RenderedPage {
   return splitHead(renderToStaticMarkup(<LanguageChoice />));
 }
+
+/** For addresses without HTML of their own: the outline of a booking, or of any other page. */
+export const renderShell = (kind: 'booking' | 'other'): string => renderToStaticMarkup(<ShellSkeleton pathname={`/${kind}`} />);
 
 /** The account page is prerendered as well, but it is not for search engines. */
 export const PAGES = SUPPORTED_LANGUAGES.flatMap((language) => [...PUBLIC_PATHS, '/account'].map((path) => ({ language, path })));

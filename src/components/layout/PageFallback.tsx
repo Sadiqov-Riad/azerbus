@@ -1,13 +1,16 @@
 import { useTranslation } from 'react-i18next';
-import Spinner from '../ui/Spinner';
+import { useLocation } from 'react-router-dom';
+import PageSkeleton from './PageSkeleton';
 
-export default function PageFallback() {
+/** Stands in for a page that is not ready. Without a path it is the page of the current address. */
+export default function PageFallback({ pathname }: { pathname?: string }) {
   const { t } = useTranslation();
+  const location = useLocation();
 
   return (
-    <div className="grid min-h-[60vh] place-items-center" role="status">
-      <Spinner className="size-8 text-route" />
+    <div role="status" className="animate-fade">
       <span className="sr-only">{t('common.loading')}</span>
+      <PageSkeleton pathname={pathname ?? location.pathname} />
     </div>
   );
 }

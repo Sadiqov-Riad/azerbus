@@ -21,6 +21,7 @@ import { BOOKING_STEPS, clearDraft, loadDraft, resolveStep, saveDraft, type Book
 import { addBooking, BookingError, takenSeats } from '../lib/bookings';
 import { scrollBehavior } from '../lib/scroll';
 import { buildSearchUrl, parsePassengers } from '../lib/search';
+import { canTransition } from '../lib/viewTransition';
 import { compareSeats, getTripById, isBookable, type Trip } from '../lib/trips';
 
 /** The results page passes its own address along, so "Back to results" keeps the sorting and filters. */
@@ -70,7 +71,7 @@ function BookingFlow({ trip, requested }: { trip: Trip; requested: number }) {
           else current.set('step', next);
           return current;
         },
-        { replace, preventScrollReset: true, state },
+        { replace, preventScrollReset: true, state, viewTransition: !replace },
       ),
     [setParams, state],
   );
@@ -88,7 +89,8 @@ function BookingFlow({ trip, requested }: { trip: Trip; requested: number }) {
   useEffect(() => {
     if (shownStep.current === step) return;
     shownStep.current = step;
-    stepperRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    // A view transition carries the page from the old place to the new one itself.
+    stepperRef.current?.scrollIntoView({ behavior: canTransition() ? 'instant' : scrollBehavior(), block: 'start' });
   }, [step]);
 
   const toggleSeat = (seat: string) =>
@@ -118,7 +120,7 @@ function BookingFlow({ trip, requested }: { trip: Trip; requested: number }) {
     }
   };
 
-  if (finishing) return <PageFallback />;
+  if (finishing) return <PageFallback pathname="/booking/confirmed/next" />;
   if (!isBookable(trip, now)) return <BookingNotice kind="closed" />;
   if (free === 0) return <BookingNotice kind="soldOut" />;
 
@@ -132,7 +134,7 @@ function BookingFlow({ trip, requested }: { trip: Trip; requested: number }) {
         <LuArrowLeft className="size-4" aria-hidden />
         {t('booking.backToResults')}
       </Link>
-      <h1 className="mt-3 flex flex-wrap items-baseline gap-x-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
+      <h1 className="vt-title mt-3 flex w-fit flex-wrap items-baseline gap-x-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
         {city(trip.from)} – {city(trip.to)}
         <span className="text-lg font-medium tracking-normal text-ink-600">
           {date(trip.date, 'short')}, {trip.departure}
@@ -149,7 +151,7 @@ function BookingFlow({ trip, requested }: { trip: Trip; requested: number }) {
             />
           </div>
 
-          <div className="rounded-lg border border-ink-200 bg-surface p-5 sm:p-8">
+          <div className="vt-step rounded-lg border border-ink-200 bg-surface p-5 sm:p-8">
             {step === 'seats' && (
               <SeatStep
                 trip={trip}

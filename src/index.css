@@ -10,6 +10,9 @@
   }
 }
 
+/* A search was asked for, but the page is still the finished HTML (see index.html and Tickets.tsx). */
+@custom-variant searching (&:where([data-searching] *));
+
 /* ──────────────────────────────────────────────────────────────
    Design tokens: a road map
 
@@ -74,6 +77,8 @@
   --animate-draw: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-drive: drive 3s cubic-bezier(0.45, 0, 0.35, 1) 0.35s both;
   --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-progress: progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) both;
   --animate-pop: pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* For an element with an `offset-path`: from one end to the other, then out of sight. */
@@ -96,6 +101,22 @@
     from {
       opacity: 0;
       translate: 0 0.75rem;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Never arrives: the bar goes away when the page is there. */
+  @keyframes progress {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 0.95 1;
     }
   }
 
@@ -258,6 +279,61 @@
   }
 }
 
+/* A placeholder. It darkens whatever it lies on, so it fits every surface in both themes. */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--color-ink-900) 9%, transparent);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-surface) 45%, transparent), transparent);
+    translate: -100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    translate: 100%;
+  }
+}
+
+/* Rows of a list settle into place as they scroll into view; the bus plans pull in from the left. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 110%;
+    }
+  }
+}
+
+@utility pull-in {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pull-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes pull-in {
+  from {
+    translate: -4rem;
+  }
+}
+
 /* The road between two stops is built while it scrolls into view. Browsers without scroll-driven animations show it finished. */
 @utility road-in-view {
   @supports (animation-timeline: view()) {
@@ -282,19 +358,112 @@
 /* ──────────────────────────────────────────────────────────────
    Page transitions
 
-   Router links ask for a view transition: the content fades while the
-   header stays put. Changing the theme uncovers the new colours in a
-   circle that grows from the button (see lib/theme.ts).
+   Router links ask for a view transition. Parts with a name move from
+   their old place to the new one, the rest cross-fades:
+
+   vt-band / vt-title   the coloured top of a page and its heading
+   vt-search            the panel next to the map becomes the search bar
+   vt-trip              a card in the results becomes the trip summary
+   vt-step              the panel with the current step of a booking
+   vt-item              one entry of a list, named by --vt-name; it
+                        travels when the list is sorted or filtered
+   vt-nav-line …        the mark under the current page or tab
+
+   `data-transition` on <html> tells a new page from a change inside one
+   (lib/viewTransition.ts). Changing the theme names nothing: it uncovers
+   the new colours in a circle that grows from the button (lib/theme.ts).
    ────────────────────────────────────────────────────────────── */
-html:not(.theme-switching) [data-site-header] {
-  view-transition-name: site-header;
+
+/* Another language is another document; the browser fades between the two. */
+@view-transition {
+  navigation: auto;
 }
 
-::view-transition-old(root) {
-  animation: page-out 0.12s ease-in both;
+html:not(.theme-switching) {
+  & [data-site-header] {
+    view-transition-name: site-header;
+  }
+  & .vt-band {
+    view-transition-name: band;
+  }
+  & .vt-title {
+    view-transition-name: title;
+  }
+  & .vt-search {
+    view-transition-name: search;
+  }
+  & .vt-step {
+    view-transition-name: step;
+  }
+  & .vt-item {
+    view-transition-name: var(--vt-name);
+    view-transition-class: item;
+  }
+  & .vt-nav-line {
+    view-transition-name: nav-line;
+  }
+  & .vt-tab-line {
+    view-transition-name: tab-line;
+  }
+  /* On a phone the summary is far below the fold, and the card would fly out of sight. */
+  @media (min-width: 64rem) {
+    & .vt-trip {
+      view-transition-name: trip;
+    }
+  }
 }
-::view-transition-new(root) {
-  animation: page-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+
+/* A second click during the animation still counts. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+::view-transition-group(nav-line) {
+  z-index: 11;
+}
+
+/* These change their size: the content keeps its scale and is cut off instead of being stretched. */
+::view-transition-old(band),
+::view-transition-new(band),
+::view-transition-old(title),
+::view-transition-new(title),
+::view-transition-old(search),
+::view-transition-new(search),
+::view-transition-old(step),
+::view-transition-new(step),
+::view-transition-old(trip),
+::view-transition-new(trip) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+  overflow: clip;
+}
+::view-transition-old(title),
+::view-transition-new(title) {
+  overflow: visible;
+}
+/* Two texts on top of each other are hard to look at, so the old one leaves first. */
+::view-transition-old(title),
+::view-transition-old(search),
+::view-transition-old(step),
+::view-transition-old(trip) {
+  animation-duration: 0.16s;
+}
+
+[data-transition="page"] {
+  &::view-transition-old(root) {
+    animation: page-out 0.14s ease-in both;
+  }
+  &::view-transition-new(root) {
+    animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
 }
 
 @keyframes page-out {
@@ -305,7 +474,7 @@ html:not(.theme-switching) [data-site-header] {
 @keyframes page-in {
   from {
     opacity: 0;
-    translate: 0 0.5rem;
+    translate: 0 1rem;
   }
 }
 
