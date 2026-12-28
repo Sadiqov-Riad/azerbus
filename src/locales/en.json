@@ -1,101 +1,557 @@
 {
+  "meta": {
+    "title": "BakuBus — Intercity bus tickets in Azerbaijan",
+    "siteName": "BakuBus"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "back": "Back",
+    "continue": "Continue",
+    "loading": "Loading…",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNavigation": "Main navigation",
+    "perPassenger": "per passenger",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
     "tickets": "Tickets",
     "services": "Services",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "myTickets": "My tickets",
+    "signOut": "Sign out",
+    "accountMenu": "Account menu"
+  },
+  "cities": {
+    "baku": "Baku",
+    "sumqayit": "Sumqayit",
+    "ganja": "Ganja",
+    "quba": "Quba",
+    "mingachevir": "Mingachevir",
+    "sheki": "Sheki",
+    "lankaran": "Lankaran",
+    "shamakhi": "Shamakhi",
+    "gabala": "Gabala",
+    "shirvan": "Shirvan"
+  },
+  "duration": {
+    "hm": "{{h}}h {{m}}m",
+    "h": "{{h}}h",
+    "m": "{{m}} min"
+  },
+  "bus": {
+    "class": {
+      "standard": "Standard",
+      "comfort": "Comfort",
+      "premium": "Premium"
+    },
+    "amenity": {
+      "wifi": "Wi-Fi",
+      "charging": "USB charging",
+      "snacks": "Snacks & drinks",
+      "tv": "Entertainment"
+    }
   },
   "hero": {
     "subtitle": "Get your bus tickets",
-    "title": "Find best Bus for you!"
-  },
-  "search": {
-    "from": "From...",
-    "to": "To...",
-    "search": "Search"
-  },
-  "auth": {
-    "welcomeBack": "Welcome Back",
-    "signInToAccount": "Sign in to your account",
-    "createAccount": "Create Account",
-    "joinUsToday": "Join us today",
-    "continueWithGoogle": "Continue with Google",
-    "continueWithApple": "Continue with Apple",
-    "or": "or",
-    "email": "Email",
-    "enterEmail": "Enter your email",
-    "password": "Password",
-    "enterPassword": "Enter your password",
-    "firstName": "First Name",
-    "lastName": "Last Name",
-    "first_name": "First name",
-    "last_name": "Last name",
-    "confirmPassword": "Confirm Password",
-    "createPassword": "Create password",
-    "confirm_password": "Confirm password",
-    "rememberMe": "Remember me",
-    "forgotPassword": "Forgot password?",
-    "signIn": "Sign In",
-    "signUp": "Sign up",
-    "dontHaveAccount": "Don't have an account?",
-    "alreadyHaveAccount": "Already have an account?",
-    "termsOfService": "Terms of Service",
-    "privacyPolicy": "Privacy Policy",
-    "agreeToTerms": "I agree to the",
-    "and": "and"
-  },
-  "footer": {
-    "description": "Baku Bus is all about booking tickets through online platform to make comfortable to the passengers. Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora, eius. Tempora repellendus eveniet, qui sit rerum aperiam similique autem cupiditate atque iusto, tenetur cumque itaque!",
-    "quickLinks": "Quick Links",
-    "aboutUs": "About us",
-    "myAccount": "My Account",
-    "reserveTicket": "Reserve your ticket",
-    "createAccount": "Create your account",
-    "topRoutes": "Top Reserved Routes",
-    "bakuSumqayit": "Baku - Sumqayit",
-    "ganjaMingachevir": "Ganja - Mingachevir",
-    "bakuGanja": "Baku - Ganja",
-    "ganjaSumqayit": "Ganja - Sumqayit",
-    "supportLinks": "Support Links",
-    "privacyPolicy": "Privacy Policy",
-    "termsConditions": "Terms & Conditions",
-    "helpSupport": "Help & Support",
-    "faqs": "FAQs",
-    "copyright": "Copyright © 2025. All rights reserved."
-  },
-  "services": {
-    "title1": "Our",
-    "title2": "Services",
-    "securePayment": {
-      "title": "Secure Payment",
-      "description": "Integrate secure payment gateways for users to pay for their tickets."
-    },
-    "refundPolicy": {
-      "title": "Refund Policy",
-      "description": "Offer options for the users to purchase refundable tickets with clear terms."
-    },
-    "support": {
-      "title": "24/7 Support",
-      "description": "Get assistance anytime through chat, email, or phone."
+    "titleLead": "Find the best bus",
+    "titleAccent": "for your trip",
+    "lead": "Compare departures across Azerbaijan, pick your exact seat and get an e-ticket in under two minutes.",
+    "trust": {
+      "payment": "Secure payment",
+      "eTicket": "Instant e-ticket",
+      "cancel": "Free cancellation"
     }
   },
-  "pages": {
-    "about": "About Page",
-    "tickets": "Tickets Page",
-    "services": "Services Page"
-  },
-  "topSearch": {
-    "title1": "Top Search",
-    "title2": "Routes",
+  "search": {
+    "label": "Search for buses",
     "from": "From",
     "to": "To",
-    "facilities": {
-      "internet": "Internet",
-      "snacks": "Snacks",
-      "tv": "TV",
-      "mobileCharging": "Mobile Charging"
+    "date": "Date",
+    "passengers": "Passengers",
+    "fromPlaceholder": "Departure city",
+    "toPlaceholder": "Arrival city",
+    "swap": "Swap cities",
+    "passengerCount_one": "{{count}} passenger",
+    "passengerCount_other": "{{count}} passengers",
+    "submit": "Search",
+    "noCity": "No matching city",
+    "errors": {
+      "cities": "Choose where you're travelling from and to.",
+      "sameCity": "Departure and arrival cities must be different.",
+      "date": "Choose a travel date.",
+      "pastDate": "The travel date can't be in the past."
+    }
+  },
+  "routes": {
+    "eyebrow": "Popular right now",
+    "title1": "Top search",
+    "title2": "routes",
+    "description": "The most booked connections this week. Pick one and choose your seat.",
+    "from": "From",
+    "to": "To",
+    "startingFrom": "Starting from",
+    "daily_one": "{{count}} departure a day",
+    "daily_other": "{{count}} departures a day",
+    "distance": "{{km}} km",
+    "reserve": "Reserve seat"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title1": "Book your seat in",
+    "title2": "3 easy steps",
+    "step1": {
+      "title": "Search your route",
+      "text": "Tell us where you're heading and when. We list every departure with its price and free seats."
     },
-    "reserveSeat": "Reserve Seat"
+    "step2": {
+      "title": "Pick your seat",
+      "text": "Open the live seat map and choose the exact place you like: window, aisle or front row."
+    },
+    "step3": {
+      "title": "Pay and go",
+      "text": "Pay securely and get an e-ticket with a QR code. Just show it on your phone when boarding."
+    }
+  },
+  "services": {
+    "eyebrow": "Why BakuBus",
+    "title1": "Our",
+    "title2": "Services",
+    "description": "Everything you need for a smooth trip, from booking to boarding.",
+    "pageSubtitle": "Everything we do to make your journey smoother.",
+    "securePayment": {
+      "title": "Secure payment",
+      "description": "Pay by card through an encrypted checkout. We never store your card details."
+    },
+    "refundPolicy": {
+      "title": "Flexible refunds",
+      "description": "Plans changed? Cancel up to 2 hours before departure and get your money back."
+    },
+    "support": {
+      "title": "24/7 support",
+      "description": "Our team is here around the clock through chat, email or phone."
+    },
+    "eTickets": {
+      "title": "Instant e-tickets",
+      "description": "Your ticket with a QR code is ready right after payment. No printing, no queues."
+    },
+    "seatSelection": {
+      "title": "Choose your seat",
+      "description": "See which seats are free and book exactly the one you prefer."
+    },
+    "comfort": {
+      "title": "Comfort on board",
+      "description": "Wi-Fi, USB charging, snacks and entertainment on Comfort and Premium buses."
+    },
+    "onboard": {
+      "title1": "On-board",
+      "title2": "amenities",
+      "description": "What you get depends on the bus class you choose."
+    }
+  },
+  "cta": {
+    "title": "Ready for your next trip?",
+    "text": "Choose from hundreds of daily departures and book your seat in under two minutes.",
+    "button": "Find tickets"
+  },
+  "footer": {
+    "description": "BakuBus makes intercity travel across Azerbaijan simple: compare departures, choose your seat and travel with a digital ticket.",
+    "quickLinks": "Quick links",
+    "aboutUs": "About us",
+    "myAccount": "My account",
+    "reserveTicket": "Reserve your ticket",
+    "createAccount": "Create your account",
+    "topRoutes": "Top reserved routes",
+    "supportLinks": "Support",
+    "privacyPolicy": "Privacy policy",
+    "termsConditions": "Terms & conditions",
+    "helpSupport": "Help & support",
+    "faqs": "FAQs",
+    "copyright": "© {{year}} BakuBus. All rights reserved.",
+    "followOn": "BakuBus on {{network}}",
+    "payments": "Accepted payment methods"
+  },
+  "auth": {
+    "signInTitle": "Welcome back",
+    "signInSubtitle": "Sign in to manage your tickets.",
+    "signUpTitle": "Create your account",
+    "signUpSubtitle": "Book faster and keep all your tickets in one place.",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithApple": "Continue with Apple",
+    "or": "or use your email",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "createPasswordPlaceholder": "At least 8 characters",
+    "firstName": "First name",
+    "firstNamePlaceholder": "Leyla",
+    "lastName": "Last name",
+    "lastNamePlaceholder": "Aliyeva",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "Repeat your password",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "createAccount": "Create account",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "agree": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>",
+    "strength": {
+      "label": "Password strength",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "errors": {
+      "email": "Enter a valid email address.",
+      "password": "Enter your password.",
+      "passwordShort": "Use at least 8 characters.",
+      "passwordMismatch": "Passwords don't match.",
+      "firstName": "Enter your first name.",
+      "lastName": "Enter your last name.",
+      "terms": "Please accept the terms to continue.",
+      "emailTaken": "An account with this email already exists.",
+      "invalidCredentials": "Incorrect email or password."
+    },
+    "demoNote": "Demo project: accounts live only in your browser, and the social buttons sign you in as a demo traveler.",
+    "welcome": "Welcome, {{name}}!",
+    "signedOut": "You've been signed out."
+  },
+  "tickets": {
+    "title": "Reserve your ticket",
+    "subtitle": "Search a route, pick your seat and get an e-ticket instantly.",
+    "start": {
+      "title": "Where would you like to go?",
+      "text": "Choose your cities and date above, or start with one of our most popular routes."
+    },
+    "count_one": "{{count}} trip found",
+    "count_other": "{{count}} trips found",
+    "sort": {
+      "label": "Sort by",
+      "earliest": "Earliest departure",
+      "cheapest": "Lowest price",
+      "fastest": "Shortest trip"
+    },
+    "filters": {
+      "busClass": "Bus class",
+      "departure": "Departure time",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "night": "Night",
+      "reset": "Reset filters"
+    },
+    "dateStrip": "Choose travel date",
+    "changeSearch": "Change search",
+    "seatsLeft_one": "{{count}} seat left",
+    "seatsLeft_other": "{{count}} seats left",
+    "soldOut": "Sold out",
+    "notEnoughSeats": "Not enough seats",
+    "select": "Select seats",
+    "empty": {
+      "title": "No trips found",
+      "text": "There are no departures left for this search. Try another day or the opposite direction.",
+      "filteredTitle": "No trips match your filters",
+      "filteredText": "Loosen the filters to see more departures.",
+      "nextDay": "Show {{date}}",
+      "reverse": "Try {{from}} → {{to}}"
+    }
+  },
+  "booking": {
+    "title": "Book your trip",
+    "backToResults": "Back to results",
+    "steps": {
+      "seats": "Seats",
+      "passengers": "Passengers",
+      "payment": "Payment"
+    },
+    "seats": {
+      "title": "Choose your seats",
+      "hint_one": "Select {{count}} seat to continue.",
+      "hint_other": "Select {{count}} seats to continue.",
+      "selected": "{{selected}} of {{count}} selected",
+      "available": "Available",
+      "chosen": "Selected",
+      "taken": "Taken",
+      "front": "Front of the bus",
+      "driver": "Driver",
+      "seatAvailable": "Seat {{seat}}, available",
+      "seatSelected": "Seat {{seat}}, selected",
+      "seatTaken": "Seat {{seat}}, taken"
+    },
+    "passengers": {
+      "title": "Passenger details",
+      "passenger": "Passenger {{number}}",
+      "seat": "Seat {{seat}}",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "As written in the ID document",
+      "contactTitle": "Contact details",
+      "email": "Email",
+      "phone": "Phone number",
+      "phonePlaceholder": "+994 50 123 45 67",
+      "note": "Your e-ticket is saved in My tickets right after payment.",
+      "errors": {
+        "name": "Enter the passenger's full name.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid phone number."
+      }
+    },
+    "payment": {
+      "title": "Payment",
+      "signInTitle": "Sign in to complete your booking",
+      "signInText": "Tickets are saved to your account, so please sign in or create one before paying. Your seats and passenger details are kept.",
+      "cardName": "Name on card",
+      "cardNamePlaceholder": "LEYLA ALIYEVA",
+      "cardNumber": "Card number",
+      "expiry": "Expiry date",
+      "expiryPlaceholder": "MM/YY",
+      "cvc": "CVC",
+      "pay": "Pay {{amount}}",
+      "processing": "Processing payment…",
+      "demoTitle": "Demo checkout",
+      "demoText": "No real payment is taken and card details are never stored. Use the test card with any future expiry date and any CVC.",
+      "useTestCard": "Fill test card",
+      "errors": {
+        "name": "Enter the name on the card.",
+        "number": "Enter a valid card number.",
+        "expiry": "Enter a valid expiry date.",
+        "cvc": "Enter the 3 or 4 digit code."
+      }
+    },
+    "summary": {
+      "title": "Trip summary",
+      "departure": "Departure",
+      "arrival": "Arrival",
+      "seats": "Seats",
+      "noSeats": "No seats selected yet",
+      "fare": "{{count}} × {{price}}",
+      "total": "Total",
+      "freeCancellation": "Free cancellation until 2 hours before departure."
+    },
+    "done": {
+      "title": "Booking confirmed!",
+      "text": "Your e-ticket is ready and saved in My tickets. Have a great trip!",
+      "viewTickets": "View my tickets",
+      "bookAnother": "Book another trip"
+    },
+    "errors": {
+      "notFoundTitle": "Trip not found",
+      "notFoundText": "This trip doesn't exist, or the link is out of date.",
+      "soldOutTitle": "This bus is sold out",
+      "soldOutText": "Every seat on this trip has been taken. Please choose another departure.",
+      "closedTitle": "Booking is closed for this trip",
+      "closedText": "Bookings close 30 minutes before departure.",
+      "findAnother": "Find another trip"
+    }
+  },
+  "ticket": {
+    "eTicket": "E-ticket",
+    "reference": "Booking reference",
+    "passenger": "Passenger",
+    "seat": "Seat",
+    "date": "Date",
+    "scan": "Show this QR code when boarding",
+    "total": "Total paid",
+    "print": "Print ticket",
+    "status": {
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled"
+    }
+  },
+  "account": {
+    "title": "My tickets",
+    "greeting": "Hello, {{name}}",
+    "gate": {
+      "title": "Sign in to see your tickets",
+      "text": "Your bookings are saved to your account. Sign in to view, print or cancel them."
+    },
+    "tabs": {
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled"
+    },
+    "empty": {
+      "upcoming": {
+        "title": "No upcoming trips",
+        "text": "When you book a trip, your e-ticket will show up here."
+      },
+      "past": {
+        "title": "No past trips yet",
+        "text": "Completed trips will be listed here."
+      },
+      "cancelled": {
+        "title": "No cancelled bookings",
+        "text": "Bookings you cancel will appear here."
+      },
+      "cta": "Find a trip"
+    },
+    "cancel": "Cancel booking",
+    "cancelClosed": "Free cancellation closed 2 hours before departure.",
+    "confirm": {
+      "title": "Cancel this booking?",
+      "text": "Your booking {{id}} ({{route}}, {{date}}) will be cancelled and {{amount}} refunded to your card within 3–5 business days.",
+      "yes": "Yes, cancel booking",
+      "no": "Keep booking"
+    },
+    "cancelledToast": "Booking {{id}} cancelled. Your refund is on its way."
+  },
+  "about": {
+    "title": "About BakuBus",
+    "subtitle": "We make intercity travel in Azerbaijan simple, comfortable and transparent.",
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Travel between cities should be effortless",
+      "p1": "BakuBus started with a simple idea: buying a bus ticket should take minutes, not queues. We bring timetables, prices and live seat maps from across the country into one place.",
+      "p2": "From the capital to the mountain towns of Sheki and Gabala, our buses connect people every day. Whether you commute to Sumqayit or explore the north, you always see the real price and pick the exact seat you want."
+    },
+    "stats": {
+      "cities": "Cities connected",
+      "routes": "Routes",
+      "departures": "Daily departures",
+      "classes": "Bus classes"
+    },
+    "values": {
+      "eyebrow": "What we care about",
+      "title1": "Built around",
+      "title2": "passengers",
+      "safety": {
+        "title": "Safety first",
+        "text": "Modern, regularly inspected buses and experienced, licensed drivers on every route."
+      },
+      "comfort": {
+        "title": "Real comfort",
+        "text": "Reclining seats, air conditioning and optional Wi-Fi, charging and entertainment."
+      },
+      "transparency": {
+        "title": "Honest prices",
+        "text": "The price you see is the price you pay. No hidden fees, ever."
+      },
+      "punctuality": {
+        "title": "On time",
+        "text": "Clear departure and arrival times, so you can plan the rest of your day."
+      }
+    },
+    "fleet": {
+      "eyebrow": "Our fleet",
+      "title1": "Choose your",
+      "title2": "comfort level",
+      "description": "Most routes run all three classes. Comfort costs about 30% more than Standard, and Premium about 70% more.",
+      "standard": "Reliable everyday travel with air conditioning and USB charging.",
+      "comfort": "More legroom and on-board Wi-Fi, plus complimentary snacks and drinks.",
+      "premium": "Spacious 1 + 2 seating, entertainment screens and the quietest ride.",
+      "layout": "{{left}} + {{right}} seating",
+      "seats": "{{count}} seats"
+    }
+  },
+  "faq": {
+    "title": "Help & FAQ",
+    "subtitle": "Quick answers to the questions we hear most.",
+    "q1": {
+      "q": "How do I book a ticket?",
+      "a": "Search your route and date, pick a departure, choose your seat, enter the passenger details and pay. Your e-ticket appears in My tickets immediately."
+    },
+    "q2": {
+      "q": "Do I need to print my ticket?",
+      "a": "No. Show the QR code on your phone when boarding. If you prefer paper, you can print the ticket from the confirmation page."
+    },
+    "q3": {
+      "q": "Can I cancel or change my booking?",
+      "a": "You can cancel for free up to 2 hours before departure from My tickets, and the full amount is refunded to your card within 3–5 business days. To change a trip, cancel it and book a new one."
+    },
+    "q4": {
+      "q": "Which payment methods do you accept?",
+      "a": "Visa and Mastercard bank cards. Payments are encrypted and we never store your card details. (This demo project takes no real payments.)"
+    },
+    "q5": {
+      "q": "When should I arrive at the station?",
+      "a": "Please arrive at least 15 minutes before departure. Boarding closes 5 minutes before the bus leaves."
+    },
+    "q6": {
+      "q": "How much luggage can I take?",
+      "a": "One suitcase up to 20 kg travels in the luggage hold for free, plus one small carry-on bag. Extra bags may be charged by the driver."
+    },
+    "q7": {
+      "q": "Can I travel with children or pets?",
+      "a": "Children under 5 travel free on an adult's lap. Older children need their own seat. Small pets in a carrier are welcome on Comfort and Premium buses."
+    },
+    "q8": {
+      "q": "I left something on the bus. What should I do?",
+      "a": "Contact support with your booking reference and we'll get in touch with the driver right away."
+    },
+    "contact": {
+      "title": "Still need help?",
+      "text": "Our support team is available 24/7.",
+      "email": "Email",
+      "phone": "Phone"
+    }
+  },
+  "legal": {
+    "updated": "Last updated {{date}}",
+    "sample": "Sample text for a demo project. It is not legal advice.",
+    "privacy": {
+      "title": "Privacy policy",
+      "subtitle": "How we handle your information.",
+      "s1": {
+        "title": "What we collect",
+        "text": "When you create an account or book a trip, we collect your name, email address, phone number and the passenger names on your tickets."
+      },
+      "s2": {
+        "title": "How we use it",
+        "text": "We use this information to issue your tickets, send booking updates and provide support. We never sell your personal data."
+      },
+      "s3": {
+        "title": "Payments",
+        "text": "Card payments are handled by a certified payment provider. BakuBus never sees or stores your full card number."
+      },
+      "s4": {
+        "title": "Cookies and storage",
+        "text": "We keep your language preference and sign-in session in your browser so the site works the way you expect. We don't use advertising cookies."
+      },
+      "s5": {
+        "title": "Your rights",
+        "text": "You can ask us to access, correct or delete your data at any time by contacting support."
+      }
+    },
+    "terms": {
+      "title": "Terms & conditions",
+      "subtitle": "The rules for using BakuBus.",
+      "s1": {
+        "title": "Using BakuBus",
+        "text": "BakuBus lets you search timetables and buy tickets for intercity bus trips. By using the service you agree to these terms."
+      },
+      "s2": {
+        "title": "Bookings and tickets",
+        "text": "A booking is confirmed once payment is complete. Your e-ticket is personal, and every passenger needs a valid ID when boarding."
+      },
+      "s3": {
+        "title": "Cancellations and refunds",
+        "text": "You can cancel for free up to 2 hours before departure. Refunds go back to the original payment method within 3–5 business days."
+      },
+      "s4": {
+        "title": "Boarding",
+        "text": "Arrive 15 minutes before departure. Boarding closes 5 minutes before the bus leaves, and missed departures are not refundable."
+      },
+      "s5": {
+        "title": "Delays and liability",
+        "text": "We do our best to run on schedule, but traffic, weather or road conditions can cause delays outside our control."
+      },
+      "s6": {
+        "title": "Changes to these terms",
+        "text": "We may update these terms from time to time. Continuing to use the service means you accept the changes."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you're looking for doesn't exist or has moved.",
+    "home": "Back to home",
+    "tickets": "Find tickets"
   }
-} 
+}

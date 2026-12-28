@@ -1,17 +1,20 @@
-import TopSearch from '../../components/TopSearch'
-import Services from '../Services'
-import Hero from './Hero'
+import CtaBanner from '../../components/home/CtaBanner';
+import HowItWorks from '../../components/home/HowItWorks';
+import PopularRoutes from '../../components/home/PopularRoutes';
+import ServicesSection from '../../components/home/ServicesSection';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import Hero from './Hero';
 
-const Home = () => {
+export default function Home() {
+  useDocumentTitle();
+
   return (
-    <div className='w-full space-y-16 min-h-screen pb-16'>
+    <>
       <Hero />
-
-      <Services />
-
-      <TopSearch />
-    </div>
-  )
+      <PopularRoutes />
+      <HowItWorks />
+      <ServicesSection />
+      <CtaBanner />
+    </>
+  );
 }
-
-export default Home

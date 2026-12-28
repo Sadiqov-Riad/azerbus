@@ -1,101 +1,558 @@
 {
+  "meta": {
+    "title": "BakuBus — Azərbaycanda şəhərlərarası avtobus biletləri",
+    "siteName": "BakuBus"
+  },
+  "common": {
+    "skipToContent": "Məzmuna keç",
+    "close": "Bağla",
+    "back": "Geri",
+    "continue": "Davam et",
+    "loading": "Yüklənir…",
+    "language": "Dil",
+    "openMenu": "Menyunu aç",
+    "closeMenu": "Menyunu bağla",
+    "mainNavigation": "Əsas naviqasiya",
+    "perPassenger": "bir sərnişin üçün",
+    "showPassword": "Şifrəni göstər",
+    "hidePassword": "Şifrəni gizlət"
+  },
   "nav": {
     "home": "Ana səhifə",
     "about": "Haqqımızda",
     "tickets": "Biletlər",
     "services": "Xidmətlər",
-    "signIn": "Daxil ol"
+    "signIn": "Daxil ol",
+    "signUp": "Qeydiyyat",
+    "myTickets": "Biletlərim",
+    "signOut": "Çıxış",
+    "accountMenu": "Hesab menyusu"
+  },
+  "cities": {
+    "baku": "Bakı",
+    "sumqayit": "Sumqayıt",
+    "ganja": "Gəncə",
+    "quba": "Quba",
+    "mingachevir": "Mingəçevir",
+    "sheki": "Şəki",
+    "lankaran": "Lənkəran",
+    "shamakhi": "Şamaxı",
+    "gabala": "Qəbələ",
+    "shirvan": "Şirvan"
+  },
+  "duration": {
+    "hm": "{{h}} saat {{m}} dəq",
+    "h": "{{h}} saat",
+    "m": "{{m}} dəq"
+  },
+  "bus": {
+    "class": {
+      "standard": "Standart",
+      "comfort": "Komfort",
+      "premium": "Premium"
+    },
+    "amenity": {
+      "wifi": "Wi-Fi",
+      "charging": "USB şarj",
+      "snacks": "Qəlyanaltı və içkilər",
+      "tv": "Əyləncə"
+    }
   },
   "hero": {
     "subtitle": "Avtobus biletlərinizi əldə edin",
-    "title": "Sizin üçün ən yaxşı avtobusu tapın!"
-  },
-  "search": {
-    "from": "Haradan...",
-    "to": "Haraya...",
-    "search": "Axtar"
-  },
-  "auth": {
-    "welcomeBack": "Xoş gəlmisiniz",
-    "signInToAccount": "Hesabınıza daxil olun",
-    "createAccount": "Hesab yaradın",
-    "joinUsToday": "Bu gün bizə qoşulun",
-    "continueWithGoogle": "Google ilə davam edin",
-    "continueWithApple": "Apple ilə davam edin",
-    "or": "və ya",
-    "email": "Email",
-    "enterEmail": "Email ünvanınızı daxil edin",
-    "password": "Şifrə",
-    "enterPassword": "Şifrənizi daxil edin",
-    "firstName": "Ad",
-    "lastName": "Soyad",
-    "first_name": "Ad",
-    "last_name": "Soyad",
-    "confirmPassword": "Şifrəni təsdiqləyin",
-    "createPassword": "Şifrə yaradın",
-    "confirm_password": "Şifrəni təsdiqləyin",
-    "rememberMe": "Məni xatırla",
-    "forgotPassword": "Şifrəni unutmusunuz?",
-    "signIn": "Daxil ol",
-    "signUp": "Qeydiyyatdan keç",
-    "dontHaveAccount": "Hesabınız yoxdur?",
-    "alreadyHaveAccount": "Artıq hesabınız var?",
-    "termsOfService": "İstifadə şərtləri",
-    "privacyPolicy": "Gizlilik siyasəti",
-    "agreeToTerms": "Mən razıyam",
-    "and": "və"
-  },
-  "footer": {
-    "description": "Baku Bus sərnişinlər üçün rahat səyahət təmin etmək üçün online platforma vasitəsilə bilet bron etməkdir. Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora, eius. Tempora repellendus eveniet, qui sit rerum aperiam similique autem cupiditate atque iusto, tenetur cumque itaque!",
-    "quickLinks": "Sürətli linklər",
-    "aboutUs": "Haqqımızda",
-    "myAccount": "Mənim hesabım",
-    "reserveTicket": "Biletinizi bron edin",
-    "createAccount": "Hesab yaradın",
-    "topRoutes": "Ən populyar marşrutlar",
-    "bakuSumqayit": "Bakı - Sumqayıt",
-    "ganjaMingachevir": "Gəncə - Mingəçevir",
-    "bakuGanja": "Bakı - Gəncə",
-    "ganjaSumqayit": "Gəncə - Sumqayıt",
-    "supportLinks": "Dəstək",
-    "privacyPolicy": "Gizlilik siyasəti",
-    "termsConditions": "Şərtlər və tələblər",
-    "helpSupport": "Kömək və dəstək",
-    "faqs": "Tez-tez verilən suallar",
-    "copyright": "Müəllif hüquqları © 2025. Bütün hüquqlar qorunur."
-  },
-  "services": {
-    "title1": "Bizim",
-    "title2": "Xidmətlərimiz",
-    "securePayment": {
-      "title": "Təhlükəsiz ödəniş",
-      "description": "İstifadəçilərin biletlərini ödəmələri üçün təhlükəsiz ödəniş şlüzlərinin inteqrasiyası."
-    },
-    "refundPolicy": {
-      "title": "Geri qaytarma siyasəti",
-      "description": "İstifadəçilərə aydın şərtlərlə geri qaytarılan biletlər almaq imkanı təqdim edin."
-    },
-    "support": {
-      "title": "24/7 Dəstək",
-      "description": "Çat, email və ya telefon vasitəsilə istənilən vaxt kömək alın."
+    "titleLead": "Səyahətiniz üçün",
+    "titleAccent": "ən yaxşı avtobusu tapın",
+    "lead": "Azərbaycan üzrə reysləri müqayisə edin, dəqiq yerinizi seçin və iki dəqiqədən az müddətdə elektron bilet əldə edin.",
+    "trust": {
+      "payment": "Təhlükəsiz ödəniş",
+      "eTicket": "Ani e-bilet",
+      "cancel": "Pulsuz ləğv"
     }
   },
-  "pages": {
-    "about": "Haqqımızda səhifəsi",
-    "tickets": "Biletlər səhifəsi",
-    "services": "Xidmətlər səhifəsi"
-  },
-  "topSearch": {
-    "title1": "Ən populyar",
-    "title2": "marşrutlar",
+  "search": {
+    "label": "Avtobus axtarışı",
     "from": "Haradan",
     "to": "Haraya",
-    "facilities": {
-      "internet": "İnternet",
-      "snacks": "Qəlyanaltı",
-      "tv": "TV",
-      "mobileCharging": "Telefon şarjı"
+    "date": "Tarix",
+    "passengers": "Sərnişinlər",
+    "fromPlaceholder": "Yola düşmə şəhəri",
+    "toPlaceholder": "Təyinat şəhəri",
+    "swap": "Şəhərlərin yerini dəyiş",
+    "passengerCount_one": "{{count}} sərnişin",
+    "passengerCount_other": "{{count}} sərnişin",
+    "submit": "Axtar",
+    "noCity": "Uyğun şəhər tapılmadı",
+    "errors": {
+      "cities": "Haradan və haraya getdiyinizi seçin.",
+      "sameCity": "Yola düşmə və təyinat şəhərləri fərqli olmalıdır.",
+      "date": "Səyahət tarixini seçin.",
+      "pastDate": "Səyahət tarixi keçmişdə ola bilməz."
+    }
+  },
+  "routes": {
+    "eyebrow": "İndi populyardır",
+    "title1": "Ən çox axtarılan",
+    "title2": "marşrutlar",
+    "description": "Bu həftənin ən çox sifariş edilən istiqamətləri. Birini seçin və yerinizi tutun.",
+    "from": "Haradan",
+    "to": "Haraya",
+    "startingFrom": "Başlayaraq",
+    "daily_one": "gündə {{count}} reys",
+    "daily_other": "gündə {{count}} reys",
+    "distance": "{{km}} km",
+    "reserve": "Yer bron et"
+  },
+  "how": {
+    "eyebrow": "Necə işləyir",
+    "title1": "Yerinizi",
+    "title2": "3 sadə addımda bron edin",
+    "step1": {
+      "title": "Marşrutu axtarın",
+      "text": "Hara və nə vaxt getdiyinizi bildirin. Biz bütün reysləri qiymət və boş yerlərlə göstəririk."
     },
-    "reserveSeat": "Yer bron et"
+    "step2": {
+      "title": "Yerinizi seçin",
+      "text": "Canlı oturacaq sxemini açın və bəyəndiyiniz yeri seçin: pəncərə kənarı, dəhliz və ya ön sıra."
+    },
+    "step3": {
+      "title": "Ödəyin və yola çıxın",
+      "text": "Təhlükəsiz ödəyin və QR kodlu elektron bilet əldə edin. Minərkən sadəcə telefonunuzda göstərin."
+    }
+  },
+  "services": {
+    "eyebrow": "Niyə BakuBus",
+    "title1": "Bizim",
+    "title2": "Xidmətlərimiz",
+    "description": "Bronlamadan minməyə qədər rahat səyahət üçün lazım olan hər şey.",
+    "pageSubtitle": "Səyahətinizi asanlaşdırmaq üçün etdiyimiz hər şey.",
+    "securePayment": {
+      "title": "Təhlükəsiz ödəniş",
+      "description": "Kartla şifrələnmiş ödəniş səhifəsində ödəyin. Kart məlumatlarınızı saxlamırıq."
+    },
+    "refundPolicy": {
+      "title": "Çevik geri qaytarma",
+      "description": "Planlarınız dəyişdi? Hərəkətdən 2 saat əvvələ qədər ləğv edin və pulunuzu geri alın."
+    },
+    "support": {
+      "title": "24/7 dəstək",
+      "description": "Komandamız çat, e-poçt və ya telefon vasitəsilə günün istənilən vaxtı yanınızdadır."
+    },
+    "eTickets": {
+      "title": "Ani e-biletlər",
+      "description": "QR kodlu biletiniz ödənişdən dərhal sonra hazırdır. Çap və növbə yoxdur."
+    },
+    "seatSelection": {
+      "title": "Yerinizi seçin",
+      "description": "Hansı yerlərin boş olduğunu görün və məhz istədiyiniz yeri bron edin."
+    },
+    "comfort": {
+      "title": "Yolda rahatlıq",
+      "description": "Komfort və Premium avtobuslarda Wi-Fi, USB şarj, qəlyanaltı və əyləncə."
+    },
+    "onboard": {
+      "title1": "Avtobusda",
+      "title2": "imkanlar",
+      "description": "Təqdim olunanlar seçdiyiniz avtobus sinfindən asılıdır."
+    }
+  },
+  "cta": {
+    "title": "Növbəti səyahətə hazırsınız?",
+    "text": "Yüzlərlə gündəlik reys arasından seçin və yerinizi iki dəqiqədən az müddətdə bron edin.",
+    "button": "Bilet tap"
+  },
+  "footer": {
+    "description": "BakuBus Azərbaycan üzrə şəhərlərarası səyahəti asanlaşdırır: reysləri müqayisə edin, yerinizi seçin və rəqəmsal biletlə səyahət edin.",
+    "quickLinks": "Sürətli keçidlər",
+    "aboutUs": "Haqqımızda",
+    "myAccount": "Hesabım",
+    "reserveTicket": "Bilet bron et",
+    "createAccount": "Hesab yarat",
+    "topRoutes": "Ən çox bron edilən marşrutlar",
+    "supportLinks": "Dəstək",
+    "privacyPolicy": "Məxfilik siyasəti",
+    "termsConditions": "Şərtlər və qaydalar",
+    "helpSupport": "Kömək və dəstək",
+    "faqs": "Tez-tez verilən suallar",
+    "copyright": "© {{year}} BakuBus. Bütün hüquqlar qorunur.",
+    "followOn": "BakuBus — {{network}}",
+    "payments": "Qəbul edilən ödəniş üsulları"
+  },
+  "auth": {
+    "signInTitle": "Xoş gəlmisiniz",
+    "signInSubtitle": "Biletlərinizi idarə etmək üçün daxil olun.",
+    "signUpTitle": "Hesab yaradın",
+    "signUpSubtitle": "Daha sürətli bron edin və bütün biletlərinizi bir yerdə saxlayın.",
+    "continueWithGoogle": "Google ilə davam et",
+    "continueWithApple": "Apple ilə davam et",
+    "or": "və ya e-poçtla",
+    "email": "E-poçt",
+    "emailPlaceholder": "siz@example.com",
+    "password": "Şifrə",
+    "passwordPlaceholder": "Şifrənizi daxil edin",
+    "createPasswordPlaceholder": "Ən azı 8 simvol",
+    "firstName": "Ad",
+    "firstNamePlaceholder": "Leyla",
+    "lastName": "Soyad",
+    "lastNamePlaceholder": "Əliyeva",
+    "confirmPassword": "Şifrəni təsdiqləyin",
+    "confirmPasswordPlaceholder": "Şifrənizi təkrar yazın",
+    "signIn": "Daxil ol",
+    "signUp": "Qeydiyyatdan keç",
+    "createAccount": "Hesab yarat",
+    "noAccount": "Hesabınız yoxdur?",
+    "haveAccount": "Artıq hesabınız var?",
+    "agree": "<terms>İstifadə şərtləri</terms> və <privacy>Məxfilik siyasəti</privacy> ilə razıyam",
+    "strength": {
+      "label": "Şifrənin gücü",
+      "weak": "Zəif",
+      "fair": "Orta",
+      "good": "Yaxşı",
+      "strong": "Güclü"
+    },
+    "errors": {
+      "email": "Düzgün e-poçt ünvanı daxil edin.",
+      "password": "Şifrənizi daxil edin.",
+      "passwordShort": "Ən azı 8 simvol istifadə edin.",
+      "passwordMismatch": "Şifrələr üst-üstə düşmür.",
+      "firstName": "Adınızı daxil edin.",
+      "lastName": "Soyadınızı daxil edin.",
+      "terms": "Davam etmək üçün şərtləri qəbul edin.",
+      "emailTaken": "Bu e-poçtla hesab artıq mövcuddur.",
+      "invalidCredentials": "E-poçt və ya şifrə yanlışdır."
+    },
+    "demoNote": "Demo layihə: hesablar yalnız brauzerinizdə saxlanılır, sosial şəbəkə düymələri isə sizi demo sərnişin kimi daxil edir.",
+    "welcome": "Xoş gəldiniz, {{name}}!",
+    "signedOut": "Hesabdan çıxdınız."
+  },
+  "tickets": {
+    "title": "Biletinizi bron edin",
+    "subtitle": "Marşrutu axtarın, yerinizi seçin və elektron biletinizi dərhal alın.",
+    "start": {
+      "title": "Hara getmək istəyirsiniz?",
+      "text": "Yuxarıda şəhərləri və tarixi seçin və ya ən populyar marşrutlarımızdan biri ilə başlayın."
+    },
+    "count_one": "{{count}} reys tapıldı",
+    "count_other": "{{count}} reys tapıldı",
+    "sort": {
+      "label": "Sırala",
+      "earliest": "Ən erkən yola düşmə",
+      "cheapest": "Ən ucuz",
+      "fastest": "Ən qısa yol"
+    },
+    "filters": {
+      "busClass": "Avtobus sinfi",
+      "departure": "Yola düşmə vaxtı",
+      "morning": "Səhər",
+      "afternoon": "Gündüz",
+      "evening": "Axşam",
+      "night": "Gecə",
+      "reset": "Filtrləri sıfırla"
+    },
+    "dateStrip": "Səyahət tarixini seçin",
+    "changeSearch": "Axtarışı dəyiş",
+    "seatsLeft_one": "{{count}} yer qalıb",
+    "seatsLeft_other": "{{count}} yer qalıb",
+    "soldOut": "Yer yoxdur",
+    "notEnoughSeats": "Kifayət qədər yer yoxdur",
+    "select": "Yer seç",
+    "empty": {
+      "title": "Reys tapılmadı",
+      "text": "Bu axtarış üçün qalan reys yoxdur. Başqa gün və ya əks istiqaməti yoxlayın.",
+      "filteredTitle": "Filtrlərə uyğun reys yoxdur",
+      "filteredText": "Daha çox reys görmək üçün filtrləri yumşaldın.",
+      "nextDay": "{{date}} göstər",
+      "reverse": "{{from}} → {{to}} cəhd edin"
+    }
+  },
+  "booking": {
+    "title": "Səyahəti bron edin",
+    "backToResults": "Nəticələrə qayıt",
+    "steps": {
+      "seats": "Yerlər",
+      "passengers": "Sərnişinlər",
+      "payment": "Ödəniş"
+    },
+    "seats": {
+      "title": "Yerlərinizi seçin",
+      "hint_one": "Davam etmək üçün {{count}} yer seçin.",
+      "hint_other": "Davam etmək üçün {{count}} yer seçin.",
+      "selected": "{{count}} yerdən {{selected}} seçilib",
+      "available": "Boş",
+      "chosen": "Seçilib",
+      "taken": "Tutulub",
+      "front": "Avtobusun ön hissəsi",
+      "driver": "Sürücü",
+      "seatAvailable": "{{seat}} yeri, boş",
+      "seatSelected": "{{seat}} yeri, seçilib",
+      "seatTaken": "{{seat}} yeri, tutulub"
+    },
+    "passengers": {
+      "title": "Sərnişin məlumatları",
+      "passenger": "Sərnişin {{number}}",
+      "seat": "Yer {{seat}}",
+      "fullName": "Soyad, ad",
+      "fullNamePlaceholder": "Şəxsiyyət vəsiqəsindəki kimi",
+      "contactTitle": "Əlaqə məlumatları",
+      "email": "E-poçt",
+      "phone": "Telefon nömrəsi",
+      "phonePlaceholder": "+994 50 123 45 67",
+      "note": "Elektron biletiniz ödənişdən dərhal sonra «Biletlərim» bölməsində saxlanılır.",
+      "errors": {
+        "name": "Sərnişinin tam adını daxil edin.",
+        "email": "Düzgün e-poçt ünvanı daxil edin.",
+        "phone": "Düzgün telefon nömrəsi daxil edin."
+      }
+    },
+    "payment": {
+      "title": "Ödəniş",
+      "signInTitle": "Bronu tamamlamaq üçün daxil olun",
+      "signInText": "Biletlər hesabınızda saxlanılır, ona görə ödənişdən əvvəl daxil olun və ya hesab yaradın. Seçdiyiniz yerlər və sərnişin məlumatları qorunur.",
+      "cardName": "Kartdakı ad",
+      "cardNamePlaceholder": "LEYLA ALIYEVA",
+      "cardNumber": "Kart nömrəsi",
+      "expiry": "Bitmə tarixi",
+      "expiryPlaceholder": "AA/İİ",
+      "cvc": "CVC",
+      "pay": "{{amount}} ödə",
+      "processing": "Ödəniş emal olunur…",
+      "demoTitle": "Demo ödəniş",
+      "demoText": "Real ödəniş çıxılmır və kart məlumatları saxlanılmır. İstənilən gələcək bitmə tarixi və istənilən CVC ilə test kartından istifadə edin.",
+      "useTestCard": "Test kartını doldur",
+      "errors": {
+        "name": "Kartdakı adı daxil edin.",
+        "number": "Düzgün kart nömrəsi daxil edin.",
+        "expiry": "Düzgün bitmə tarixi daxil edin.",
+        "cvc": "3 və ya 4 rəqəmli kodu daxil edin."
+      }
+    },
+    "summary": {
+      "title": "Səyahət xülasəsi",
+      "departure": "Yola düşmə",
+      "arrival": "Çatma",
+      "seats": "Yerlər",
+      "noSeats": "Hələ yer seçilməyib",
+      "fare": "{{count}} × {{price}}",
+      "total": "Cəmi",
+      "freeCancellation": "Hərəkətə 2 saat qalanadək pulsuz ləğv."
+    },
+    "done": {
+      "title": "Bron təsdiqləndi!",
+      "text": "Elektron biletiniz hazırdır və «Biletlərim» bölməsində saxlanılıb. Xoş yol!",
+      "viewTickets": "Biletlərimə bax",
+      "bookAnother": "Başqa səyahət bron et"
+    },
+    "errors": {
+      "notFoundTitle": "Reys tapılmadı",
+      "notFoundText": "Bu reys mövcud deyil və ya keçid köhnəlib.",
+      "soldOutTitle": "Bu reysdə yer qalmayıb",
+      "soldOutText": "Bu reysdəki bütün yerlər tutulub. Zəhmət olmasa başqa reys seçin.",
+      "closedTitle": "Bu reys üçün bron bağlanıb",
+      "closedText": "Bron hərəkətdən 30 dəqiqə əvvəl bağlanır.",
+      "findAnother": "Başqa reys tap"
+    }
+  },
+  "ticket": {
+    "eTicket": "E-bilet",
+    "reference": "Bron nömrəsi",
+    "passenger": "Sərnişin",
+    "seat": "Yer",
+    "date": "Tarix",
+    "scan": "Minərkən bu QR kodu göstərin",
+    "total": "Ödənilib",
+    "print": "Bileti çap et",
+    "status": {
+      "confirmed": "Təsdiqlənib",
+      "cancelled": "Ləğv edilib"
+    }
+  },
+  "account": {
+    "title": "Biletlərim",
+    "greeting": "Salam, {{name}}",
+    "gate": {
+      "title": "Biletlərinizi görmək üçün daxil olun",
+      "text": "Bronlarınız hesabınızda saxlanılır. Onlara baxmaq, çap etmək və ya ləğv etmək üçün daxil olun."
+    },
+    "tabs": {
+      "upcoming": "Gələcək",
+      "past": "Keçmiş",
+      "cancelled": "Ləğv edilmiş"
+    },
+    "empty": {
+      "upcoming": {
+        "title": "Gələcək səyahət yoxdur",
+        "text": "Səyahət bron etdikdə elektron biletiniz burada görünəcək."
+      },
+      "past": {
+        "title": "Hələ keçmiş səyahət yoxdur",
+        "text": "Tamamlanmış səyahətlər burada göstəriləcək."
+      },
+      "cancelled": {
+        "title": "Ləğv edilmiş bron yoxdur",
+        "text": "Ləğv etdiyiniz bronlar burada görünəcək."
+      },
+      "cta": "Səyahət tap"
+    },
+    "cancel": "Bronu ləğv et",
+    "cancelClosed": "Pulsuz ləğv hərəkətə 2 saat qalmış bağlanıb.",
+    "confirm": {
+      "title": "Bu bron ləğv edilsin?",
+      "text": "{{id}} nömrəli bron ({{route}}, {{date}}) ləğv olunacaq və {{amount}} 3–5 iş günü ərzində kartınıza qaytarılacaq.",
+      "yes": "Bəli, bronu ləğv et",
+      "no": "Bronu saxla"
+    },
+    "cancelledToast": "{{id}} nömrəli bron ləğv edildi. Geri ödəniş yoldadır."
+  },
+  "about": {
+    "title": "BakuBus haqqında",
+    "subtitle": "Azərbaycanda şəhərlərarası səyahəti sadə, rahat və şəffaf edirik.",
+    "story": {
+      "eyebrow": "Bizim hekayəmiz",
+      "title": "Şəhərlər arasında səyahət zəhmətsiz olmalıdır",
+      "p1": "BakuBus sadə bir fikirlə başladı: avtobus bileti almaq növbələrdə deyil, dəqiqələr içində olmalıdır. Biz ölkə üzrə cədvəlləri, qiymətləri və canlı oturacaq sxemlərini bir yerdə toplayırıq.",
+      "p2": "Paytaxtdan Şəki və Qəbələ kimi dağ şəhərlərinə qədər avtobuslarımız hər gün insanları bir-birinə bağlayır. İstər Sumqayıta işə gedin, istərsə də şimalı kəşf edin — həmişə real qiyməti görür və istədiyiniz yeri seçirsiniz."
+    },
+    "stats": {
+      "cities": "Bağlı şəhər",
+      "routes": "Marşrut",
+      "departures": "Gündəlik reys",
+      "classes": "Avtobus sinfi"
+    },
+    "values": {
+      "eyebrow": "Bizim üçün vacib olanlar",
+      "title1": "Hər şey",
+      "title2": "sərnişinlər üçün",
+      "safety": {
+        "title": "Əvvəlcə təhlükəsizlik",
+        "text": "Hər marşrutda müasir, müntəzəm yoxlanılan avtobuslar və təcrübəli, lisenziyalı sürücülər."
+      },
+      "comfort": {
+        "title": "Həqiqi rahatlıq",
+        "text": "Arxaya yatan oturacaqlar, kondisioner və istəyə görə Wi-Fi, şarj və əyləncə."
+      },
+      "transparency": {
+        "title": "Dürüst qiymətlər",
+        "text": "Gördüyünüz qiymət ödədiyiniz qiymətdir. Gizli ödənişlər yoxdur."
+      },
+      "punctuality": {
+        "title": "Vaxtında",
+        "text": "Yola düşmə və çatma vaxtları aydındır, günün qalanını planlaşdıra bilərsiniz."
+      }
+    },
+    "fleet": {
+      "eyebrow": "Avtobus parkımız",
+      "title1": "Rahatlıq səviyyənizi",
+      "title2": "seçin",
+      "description": "Əksər marşrutlarda üç sinfin hamısı fəaliyyət göstərir. Komfort Standartdan təxminən 30%, Premium isə təxminən 70% bahadır.",
+      "standard": "Kondisioner və USB şarj ilə etibarlı gündəlik səyahət.",
+      "comfort": "Daha geniş ayaq yeri və avtobusda Wi-Fi, üstəlik pulsuz qəlyanaltı və içkilər.",
+      "premium": "Geniş 1 + 2 oturacaq düzümü, əyləncə ekranları və ən sakit səyahət.",
+      "layout": "{{left}} + {{right}} oturacaq düzümü",
+      "seats_one": "{{count}} yer",
+      "seats_other": "{{count}} yer"
+    }
+  },
+  "faq": {
+    "title": "Kömək və tez-tez verilən suallar",
+    "subtitle": "Ən çox verilən suallara qısa cavablar.",
+    "q1": {
+      "q": "Bileti necə bron edə bilərəm?",
+      "a": "Marşrutu və tarixi axtarın, reys seçin, yerinizi seçin, sərnişin məlumatlarını daxil edin və ödəyin. Elektron biletiniz dərhal «Biletlərim» bölməsində görünür."
+    },
+    "q2": {
+      "q": "Bileti çap etməliyəmmi?",
+      "a": "Xeyr. Minərkən telefonunuzda QR kodu göstərin. Kağız istəyirsinizsə, bileti təsdiq səhifəsindən çap edə bilərsiniz."
+    },
+    "q3": {
+      "q": "Broni ləğv etmək və ya dəyişmək olarmı?",
+      "a": "Hərəkətə 2 saat qalanadək «Biletlərim» bölməsindən pulsuz ləğv edə bilərsiniz, məbləğ 3–5 iş günü ərzində kartınıza qaytarılır. Səyahəti dəyişmək üçün broni ləğv edib yenisini edin."
+    },
+    "q4": {
+      "q": "Hansı ödəniş üsullarını qəbul edirsiniz?",
+      "a": "Visa və Mastercard bank kartları. Ödənişlər şifrələnir və kart məlumatlarınızı saxlamırıq. (Bu demo layihədə real ödəniş aparılmır.)"
+    },
+    "q5": {
+      "q": "Stansiyaya nə vaxt gəlməliyəm?",
+      "a": "Zəhmət olmasa hərəkətdən ən azı 15 dəqiqə əvvəl gəlin. Minmə avtobus yola düşməzdən 5 dəqiqə əvvəl bağlanır."
+    },
+    "q6": {
+      "q": "Nə qədər baqaj apara bilərəm?",
+      "a": "Bir çamadan (20 kq-a qədər) baqaj bölməsində pulsuz daşınır, üstəlik bir kiçik əl çantası. Əlavə baqaj üçün sürücü ödəniş tələb edə bilər."
+    },
+    "q7": {
+      "q": "Uşaqlar və ya heyvanlarla səyahət etmək olarmı?",
+      "a": "5 yaşadək uşaqlar böyüyün qucağında pulsuz gedir. Daha böyük uşaqlara ayrıca yer lazımdır. Daşıyıcıda kiçik heyvanlar Komfort və Premium avtobuslarda qəbul olunur."
+    },
+    "q8": {
+      "q": "Avtobusda nəsə unutmuşam. Nə etməliyəm?",
+      "a": "Bron nömrənizlə dəstəyə müraciət edin, biz dərhal sürücü ilə əlaqə saxlayacağıq."
+    },
+    "contact": {
+      "title": "Hələ də köməyə ehtiyacınız var?",
+      "text": "Dəstək komandamız 24/7 xidmətinizdədir.",
+      "email": "E-poçt",
+      "phone": "Telefon"
+    }
+  },
+  "legal": {
+    "updated": "Son yenilənmə: {{date}}",
+    "sample": "Demo layihə üçün nümunə mətn. Hüquqi məsləhət deyil.",
+    "privacy": {
+      "title": "Məxfilik siyasəti",
+      "subtitle": "Məlumatlarınızla necə davranırıq.",
+      "s1": {
+        "title": "Nələri toplayırıq",
+        "text": "Hesab yaratdıqda və ya səyahət bron etdikdə adınızı, e-poçt ünvanınızı, telefon nömrənizi və biletlərdəki sərnişin adlarını toplayırıq."
+      },
+      "s2": {
+        "title": "Necə istifadə edirik",
+        "text": "Bu məlumatlardan biletlərinizi vermək, bron barədə bildirişlər göndərmək və dəstək göstərmək üçün istifadə edirik. Şəxsi məlumatlarınızı heç vaxt satmırıq."
+      },
+      "s3": {
+        "title": "Ödənişlər",
+        "text": "Kart ödənişlərini sertifikatlı ödəniş provayderi emal edir. BakuBus kartınızın tam nömrəsini heç vaxt görmür və saxlamır."
+      },
+      "s4": {
+        "title": "Kuki və yaddaş",
+        "text": "Sayt gözlədiyiniz kimi işləsin deyə dil seçiminizi və giriş sessiyanızı brauzerinizdə saxlayırıq. Reklam kukilərindən istifadə etmirik."
+      },
+      "s5": {
+        "title": "Hüquqlarınız",
+        "text": "İstədiyiniz vaxt dəstəyə müraciət edərək məlumatlarınıza çıxış, onların düzəldilməsi və ya silinməsini tələb edə bilərsiniz."
+      }
+    },
+    "terms": {
+      "title": "Şərtlər və qaydalar",
+      "subtitle": "BakuBus-dan istifadə qaydaları.",
+      "s1": {
+        "title": "BakuBus-dan istifadə",
+        "text": "BakuBus şəhərlərarası avtobus reyslərinin cədvəlinə baxmağa və bilet almağa imkan verir. Xidmətdən istifadə etməklə bu şərtlərlə razılaşırsınız."
+      },
+      "s2": {
+        "title": "Bronlar və biletlər",
+        "text": "Ödəniş tamamlandıqda bron təsdiqlənir. Elektron bilet şəxsidir və minərkən hər sərnişində etibarlı şəxsiyyət vəsiqəsi olmalıdır."
+      },
+      "s3": {
+        "title": "Ləğvetmə və geri ödəniş",
+        "text": "Hərəkətə 2 saat qalanadək pulsuz ləğv edə bilərsiniz. Vəsait 3–5 iş günü ərzində ilkin ödəniş üsuluna qaytarılır."
+      },
+      "s4": {
+        "title": "Minmə",
+        "text": "Hərəkətdən 15 dəqiqə əvvəl gəlin. Minmə avtobus yola düşməzdən 5 dəqiqə əvvəl bağlanır, buraxılmış reyslərə görə geri ödəniş edilmir."
+      },
+      "s5": {
+        "title": "Gecikmələr və məsuliyyət",
+        "text": "Cədvələ əməl etməyə çalışırıq, lakin tıxac, hava və ya yol şəraiti nəzarətimizdən kənar gecikmələrə səbəb ola bilər."
+      },
+      "s6": {
+        "title": "Şərtlərin dəyişdirilməsi",
+        "text": "Bu şərtləri vaxtaşırı yeniləyə bilərik. Xidmətdən istifadəni davam etdirməklə dəyişikliklərlə razılaşmış olursunuz."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Səhifə tapılmadı",
+    "text": "Axtardığınız səhifə mövcud deyil və ya köçürülüb.",
+    "home": "Ana səhifəyə qayıt",
+    "tickets": "Bilet tap"
   }
-} 
+}
