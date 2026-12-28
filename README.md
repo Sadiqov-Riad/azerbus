@@ -146,7 +146,7 @@ links, `hreflang` and the sitemap need it.
 ### Getting into Google
 
 1. Add the site in [Google Search Console](https://search.google.com/search-console) as a "URL prefix" property.
-2. Choose the "HTML tag" method, put the code into `VITE_GOOGLE_SITE_VERIFICATION`, deploy again and press "Verify".
+2. Choose the "HTML tag" method, put the code into `VITE_GOOGLE_SITE_VERIFICATION` in `.env.production`, deploy again and press "Verify".
 3. Open "Sitemaps" and submit `sitemap.xml`.
 
 ## Limits
