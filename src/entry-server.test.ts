@@ -1,9 +1,13 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PAGES, renderPage, renderRobots, renderSitemap, renderStartPage, type RenderedPage } from './entry-server';
-import { localizedPath } from './lib/languages';
+import { localizedPath, SUPPORTED_LANGUAGES } from './lib/languages';
 import { pageUrl, PUBLIC_PATHS, SITE_URL } from './lib/site';
 
 const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
+
+/** The picture of a link preview, as a path in `public/`. */
+const shareImage = (head: string) => /property="og:image" content="([^"]+)"/.exec(head)?.[1].replace(SITE_URL, 'public');
 
 describe('prerendered pages', async () => {
   const pages: (RenderedPage & (typeof PAGES)[number])[] = [];
@@ -23,6 +27,7 @@ describe('prerendered pages', async () => {
     expect(head).toContain(`<link rel="canonical" href="${pageUrl(language, path)}"/>`);
     expect(count(head, /rel="alternate"/g)).toBe(4);
     expect(head).not.toContain('noindex');
+    expect(shareImage(head)).toBe(`public/og-${language}.jpg`);
   });
 
   it('have titles and descriptions of their own, short enough for search results', () => {
@@ -56,6 +61,12 @@ it('the start page links to every language', () => {
   const { head, body } = renderStartPage();
   expect(head).toContain(`hrefLang="x-default" href="${SITE_URL}/"`);
   for (const href of ['/en', '/ru', '/az']) expect(body).toContain(`href="${href}"`);
+});
+
+it('every link preview has its picture', () => {
+  // The bare domain is the address people share most.
+  expect(shareImage(renderStartPage().head)).toBe('public/og-en.jpg');
+  for (const language of SUPPORTED_LANGUAGES) expect(existsSync(`public/og-${language}.jpg`)).toBe(true);
 });
 
 it('the sitemap lists every public page in every language once', () => {

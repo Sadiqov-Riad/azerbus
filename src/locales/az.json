@@ -569,7 +569,8 @@
     "route": {
       "title": "{{from}} – {{to}} avtobusu: qiymət, cədvəl, yol vaxtı",
       "description": "{{from}} – {{to}} avtobusla: {{facts}}. Siniflər üzrə qiymətlər, ilk və son reys. Portfolio üçün demo: biletlər real deyil."
-    }
+    },
+    "shareImage": "Marşrut xəritəsi olan {{brand}} ana səhifəsi və QR kodlu elektron bilet"
   },
   "routePage": {
     "title": "{{from}} – {{to}} avtobusu",

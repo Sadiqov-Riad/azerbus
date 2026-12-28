@@ -1,7 +1,9 @@
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../hooks/useLanguage';
 import { LOCALE_TAGS, SUPPORTED_LANGUAGES } from '../../lib/languages';
-import { alternatesOf, pageUrl, SITE_NAME, SITE_URL } from '../../lib/site';
+import { alternatesOf, pageUrl, SITE_NAME } from '../../lib/site';
+import ShareImage from './ShareImage';
 
 type PageMetaProps =
   | { title: string; description: string; noindex?: false }
@@ -16,6 +18,7 @@ const ogLocale = (tag: string) => tag.replace('-', '_');
  * search on `/tickets` is the same page to a search engine.
  */
 export default function PageMeta({ title, description, noindex }: PageMetaProps) {
+  const { t } = useTranslation();
   const language = useLanguage();
   const { pathname } = useLocation();
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`;
@@ -30,7 +33,6 @@ export default function PageMeta({ title, description, noindex }: PageMetaProps)
   }
 
   const url = pageUrl(language, pathname);
-  const image = `${SITE_URL}/og-${language}.png`;
 
   return (
     <>
@@ -45,14 +47,11 @@ export default function PageMeta({ title, description, noindex }: PageMetaProps)
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={image} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
       <meta property="og:locale" content={ogLocale(LOCALE_TAGS[language])} />
       {SUPPORTED_LANGUAGES.filter((code) => code !== language).map((code) => (
         <meta key={code} property="og:locale:alternate" content={ogLocale(LOCALE_TAGS[code])} />
       ))}
-      <meta name="twitter:card" content="summary_large_image" />
+      <ShareImage language={language} alt={t('seo.shareImage')} />
     </>
   );
 }

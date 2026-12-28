@@ -568,7 +568,8 @@
     "route": {
       "title": "{{from}} – {{to}} bus: fares, timetable, travel time",
       "description": "{{from}} – {{to}} by bus: {{facts}}. Fares by class, first and last departure. A portfolio demo: the tickets are not real."
-    }
+    },
+    "shareImage": "The {{brand}} home page with a map of bus routes, and an e-ticket with a QR code"
   },
   "routePage": {
     "title": "{{from}} – {{to}} bus",
