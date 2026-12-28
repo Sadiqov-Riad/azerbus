@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { LuArrowDownUp, LuChevronDown, LuCircleAlert } from 'react-icons/lu';
+import { LuArrowDownUp, LuCircleAlert } from 'react-icons/lu';
 import type { SearchFormState } from '../../hooks/useSearchForm';
 import { cn } from '../../lib/cn';
-import { MAX_PASSENGERS } from '../../lib/search';
 import Button from '../ui/Button';
 import CityField from './CityField';
+import PassengerField from './PassengerField';
 import { SEARCH_LAYOUTS, type SearchLayout } from './search-layouts';
 
 interface SearchFormProps {
@@ -83,23 +83,7 @@ export default function SearchForm({ search, layout = 'bar', submitLabel }: Sear
           />
         </label>
 
-        <label className={styles.field}>
-          <span className={styles.label}>{t('search.passengers')}</span>
-          <span className="relative flex min-w-0 items-center">
-            <select
-              value={query.passengers}
-              onChange={(event) => change({ passengers: Number(event.target.value) })}
-              className={cn(styles.control, 'appearance-none pr-6', layout === 'panel' && '[text-align-last:right]')}
-            >
-              {Array.from({ length: MAX_PASSENGERS }, (_, index) => index + 1).map((count) => (
-                <option key={count} value={count}>
-                  {t('search.passengerCount', { count })}
-                </option>
-              ))}
-            </select>
-            <LuChevronDown className="pointer-events-none absolute right-0 size-4 text-ink-500" aria-hidden />
-          </span>
-        </label>
+        <PassengerField value={query.passengers} onChange={(passengers) => change({ passengers })} layout={layout} />
 
         <Button type="submit" size="lg" className={styles.submit}>
           {submitLabel ?? t('search.submit')}

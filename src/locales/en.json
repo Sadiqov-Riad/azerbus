@@ -77,6 +77,8 @@
     "fromPlaceholder": "Departure city",
     "toPlaceholder": "Arrival city",
     "swap": "Swap cities",
+    "addPassenger": "Add a passenger",
+    "removePassenger": "Remove a passenger",
     "passengerCount_one": "{{count}} passenger",
     "passengerCount_other": "{{count}} passengers",
     "submit": "Search",

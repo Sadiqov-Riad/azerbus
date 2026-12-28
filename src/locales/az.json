@@ -77,6 +77,8 @@
     "fromPlaceholder": "Yola düşmə şəhəri",
     "toPlaceholder": "Təyinat şəhəri",
     "swap": "Şəhərlərin yerini dəyiş",
+    "addPassenger": "Sərnişin sayını artır",
+    "removePassenger": "Sərnişin sayını azalt",
     "passengerCount_one": "{{count}} sərnişin",
     "passengerCount_other": "{{count}} sərnişin",
     "submit": "Axtar",

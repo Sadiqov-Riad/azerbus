@@ -2,7 +2,7 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { useSearchForm } from '../../hooks/useSearchForm';
-import type { SearchQuery } from '../../lib/search';
+import { MAX_PASSENGERS, type SearchQuery } from '../../lib/search';
 import { renderComponent } from '../../test/render';
 import SearchForm from './SearchForm';
 
@@ -12,7 +12,6 @@ function Harness({ initial }: { initial?: Partial<SearchQuery> }) {
 
 const from = () => screen.getByRole('combobox', { name: 'From' });
 const to = () => screen.getByRole('combobox', { name: 'To' });
-/** Not `screen`: the choice of passengers has options too. */
 const cities = (field: 'From' | 'To') => within(screen.getByRole('listbox', { name: field })).queryAllByRole('option');
 
 describe('city field', () => {
@@ -60,6 +59,55 @@ describe('city field', () => {
 
     await user.type(from(), 'Paris');
     expect(screen.getByText('No matching city')).toBeInTheDocument();
+  });
+});
+
+describe('passenger field', () => {
+  const count = () => screen.getByRole('spinbutton', { name: 'Passengers' });
+  const add = () => screen.getByRole('button', { name: 'Add a passenger' });
+  const remove = () => screen.getByRole('button', { name: 'Remove a passenger' });
+
+  it('counts with the buttons and stops at the limits', async () => {
+    const { user } = renderComponent(<Harness />);
+
+    expect(count()).toHaveValue('1');
+    expect(remove()).toHaveAttribute('aria-disabled', 'true');
+    await user.click(remove());
+    expect(count()).toHaveValue('1');
+
+    for (let clicks = 0; clicks < MAX_PASSENGERS + 1; clicks++) await user.click(add());
+    expect(count()).toHaveValue(String(MAX_PASSENGERS));
+    expect(add()).toHaveAttribute('aria-disabled', 'true');
+    expect(add()).toHaveFocus();
+
+    await user.click(remove());
+    expect(count()).toHaveValue(String(MAX_PASSENGERS - 1));
+  });
+
+  it.each([
+    ['3', '3'],
+    ['24', '4'],
+    ['9', String(MAX_PASSENGERS)],
+    ['0', '1'],
+    ['a', '1'],
+    ['{Backspace}5', '5'],
+    ['{ArrowUp}{ArrowUp}', '3'],
+    ['{End}{ArrowDown}', String(MAX_PASSENGERS - 1)],
+  ])('typing %s gives %s', async (keys, expected) => {
+    const { user } = renderComponent(<Harness />);
+
+    await user.click(count());
+    await user.keyboard(keys);
+    expect(count()).toHaveValue(expected);
+  });
+
+  it('brings the number back when it is left empty', async () => {
+    const { user } = renderComponent(<Harness initial={{ passengers: 4 }} />);
+
+    await user.clear(count());
+    expect(count()).toHaveValue('');
+    await user.tab();
+    expect(count()).toHaveValue('4');
   });
 });
 

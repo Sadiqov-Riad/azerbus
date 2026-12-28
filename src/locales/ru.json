@@ -77,6 +77,8 @@
     "fromPlaceholder": "Город отправления",
     "toPlaceholder": "Город прибытия",
     "swap": "Поменять города местами",
+    "addPassenger": "Добавить пассажира",
+    "removePassenger": "Убрать пассажира",
     "passengerCount_one": "{{count}} пассажир",
     "passengerCount_few": "{{count}} пассажира",
     "passengerCount_many": "{{count}} пассажиров",
