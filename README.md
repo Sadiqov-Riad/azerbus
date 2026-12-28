@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="src/assets/logo.webp" alt="BakuBus" width="200" />
+<img src="docs/logo.svg" alt="" width="200" />
 
-# BakuBus
+# AzerBus
 
-**Intercity bus tickets for Azerbaijan** — search a route, pick your exact seat, pay, and get a QR e-ticket.
+**Intercity bus tickets for Azerbaijan**: choose a city on the map, pick your exact seat, pay and get a QR ticket.
 
 [![CI](https://github.com/Sadiqov-Riad/bus-ticket/actions/workflows/ci.yml/badge.svg)](https://github.com/Sadiqov-Riad/bus-ticket/actions/workflows/ci.yml)
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
@@ -12,118 +12,140 @@
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
+<img src="docs/screenshots/home.jpg" alt="Home page: a search form next to a map of Azerbaijan with bus routes" />
+
 </div>
 
-A complete front-end booking experience — from the landing page to a printable ticket — built as a portfolio project.
-There is no backend: timetables are generated deterministically, accounts and bookings live in `localStorage`, and the
-checkout is a demo that never takes real money.
-
-<div align="center">
+A portfolio project: a complete booking flow in React, from the first search to a printable ticket. There is no backend, so
+timetables are generated in the browser, bookings live in `localStorage`, and the checkout never takes real money.
 
 | | |
 | :---: | :---: |
-| <img src="docs/screenshots/home.jpg" alt="Home page with the search form" /> | <img src="docs/screenshots/results.jpg" alt="Search results with a fare calendar" /> |
-| **Search** — accessible city combobox, date and passengers | **Results** — fare calendar, sorting and filters |
-| <img src="docs/screenshots/seats.jpg" alt="Interactive seat map" /> | <img src="docs/screenshots/ticket.jpg" alt="E-ticket with a QR code" /> |
-| **Seat map** — pick the exact seats | **E-ticket** — QR code, cancellable under *My tickets* |
+| <img src="docs/screenshots/results.jpg" alt="Search results with filters and sorting" /> | <img src="docs/screenshots/seats.jpg" alt="Seat map with a chosen seat and the trip summary" /> |
+| Results with a week of fares, sorting and filters | Seat map drawn for each bus class |
+| <img src="docs/screenshots/ticket.jpg" alt="E-ticket with a QR code" /> | <img src="docs/screenshots/route.jpg" alt="Page of the Baku – Ganja route in Russian" /> |
+| Ticket with a QR code, can be cancelled | A page for every main route, in three languages |
 
-<img src="docs/screenshots/mobile.jpg" alt="Mobile layout" width="220" />
+<div align="center">
+<img src="docs/screenshots/home-dark.jpg" alt="The same home page in the dark theme" />
 
-*Fully responsive — this is the phone layout.*
-
+<img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="240" />
+<img src="docs/screenshots/mobile-seats.jpg" alt="Seat map on a phone" width="240" />
+<img src="docs/screenshots/mobile-ticket.jpg" alt="Ticket on a phone" width="240" />
 </div>
 
-## Highlights
+## What is worth a look
 
-- **Full booking flow** — search → results → interactive seat map → passenger details → sign-in → payment → e-ticket with a real QR code.
-- **Smart search** — accessible city combobox (keyboard, ARIA 1.2, accent-insensitive: `Sumqayıt`, `Сумгаит` and `sumqayit` all match), swap button, date and passenger pickers, inline validation.
-- **Results that help you decide** — a week-long fare calendar, sorting (earliest / cheapest / fastest), class and time-of-day filters, "seats left" urgency, sold-out handling.
-- **My tickets** — upcoming / past / cancelled tabs, cancellation with a 2-hour cut-off and confirmation dialog.
-- **Three languages** — English, Russian, Azerbaijani, with proper plural forms, localized dates/prices and type-checked translation keys.
-- **Demo auth** — sign up / sign in with validation and a password-strength meter (salted SHA-256 digest, never stored in clear text), plus a one-click demo account.
-- **Polished UI** — responsive from 360 px up, bottom-sheet dialogs on phones, toasts, reduced-motion support, print-friendly ticket.
-- **Accessible by default** — semantic landmarks, labelled forms, focus management on route changes, focus trap in dialogs, WCAG-minded colour contrast.
+- **The map is a form control.** The cities on it are native radio buttons laid over an SVG, so arrow keys and screen
+  readers work without extra code, and the map and the form share one state.
+  See [`RouteMap.tsx`](src/components/map/RouteMap.tsx), [`useSearchForm.ts`](src/hooks/useSearchForm.ts)
+- **Buses follow real roads.** The network is a graph of OpenStreetMap roads and junctions. Dijkstra's algorithm finds the way
+  between any two cities, and its length sets the distance, travel time and fare.
+  See [`roads.ts`](src/lib/roads.ts), [`map.ts`](src/lib/map.ts)
+- **A seat cannot be sold twice.** The payment re-checks the live store before confirming. If another tab was faster, the
+  buyer is not charged and picks another seat.
+  See [`bookings.ts`](src/lib/bookings.ts), [`Booking.tsx`](src/pages/Booking.tsx)
+- **The address is the state.** Search, filters and the booking step live in the URL, so Back goes one step back, reload
+  loses nothing and links can be shared. Steps cannot be skipped by editing the address.
+  See [`bookingDraft.ts`](src/lib/bookingDraft.ts)
+- **Finished HTML without a framework.** A small build step renders 84 pages in three languages with React Router's static
+  handler; the browser then hydrates them. The clock hydrates with the time of the build and moves on, so pages built days
+  ago still match.
+  See [`entry-server.tsx`](src/entry-server.tsx), [`prerender.mjs`](scripts/prerender.mjs), [`useNow.ts`](src/hooks/useNow.ts)
+- **A dark theme without a flash.** Components name a colour by its job, and the theme only changes the variables behind it. A
+  few lines in the page head pick the theme before the first paint, and React hydrates the same HTML in both.
+  See [`index.css`](src/index.css), [`theme.ts`](src/lib/theme.ts), [`ThemeToggle.tsx`](src/components/layout/ThemeToggle.tsx)
+- **Motion that explains.** A bus drives the chosen road on the map, pages cross-fade with the View Transitions API and the new
+  theme spreads from its button. It is almost all CSS, and it is off for visitors who ask for less motion.
+- **Time zones.** Departures are wall-clock times in Baku. Deadlines are the same for a visitor in New York or Tokyo.
+  See [`dates.ts`](src/lib/dates.ts)
+- **Type-safe translations.** Keys are checked against the English catalogue, and tests compare keys, plural forms and
+  placeholders of all three languages.
+  See [`locales.test.ts`](src/locales/locales.test.ts)
+
+## Quality
+
+| Lighthouse 13 | Performance | Accessibility | Best practices | SEO |
+| --- | :---: | :---: | :---: | :---: |
+| Home, phone | 100 | 100 | 100 | 100 |
+| Home, desktop | 100 | 100 | 100 | 100 |
+| Route page, phone | 100 | 100 | 100 | 100 |
+| Route page, desktop | 100 | 100 | 100 | 100 |
+
+Median of at least three runs on the production build served locally, December 2026.
+
+| Tests | What they cover |
+| --- | --- |
+| Unit, Vitest | Timetable, bookings, dates in several time zones, validation, translations |
+| Components, Testing Library | City field, seat map, dialog, and the whole purchase including a seat lost during payment |
+| Prerendering, Vitest | Every page has one main heading, its own title, a canonical address and working links |
+| Browser, Playwright | The purchase on desktop and phone, languages, 404, pages without JavaScript, accessibility checks with axe in both themes |
+
+All of it runs in GitHub Actions on every pull request.
 
 ## Tech stack
 
-| Area          | Choice                                                                          |
-| ------------- | ------------------------------------------------------------------------------- |
-| UI            | React 19, TypeScript (strict), React Router 7                                   |
-| Styling       | Tailwind CSS 4 with design tokens in `@theme` (brand colour sampled from the logo), Inter variable font (self-hosted) |
-| Motion        | Framer Motion (dialogs, menus, accordion, scroll reveals) and CSS keyframes      |
-| i18n          | i18next + react-i18next, type-safe keys generated from the English catalogue     |
-| Icons / QR    | react-icons (Lucide set), qrcode.react                                           |
-| Tooling       | Vite 7, ESLint 9, Vitest, GitHub Actions                                         |
+React 19, TypeScript (strict), React Router 7, Tailwind CSS 4, i18next, Framer Motion (loaded on demand), Vite 7, Vitest,
+Testing Library, Playwright, ESLint. No UI kit: every component is written for this project.
 
 ## Getting started
+
+Requires Node.js 20.19+ or 22.13+.
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
 ```
 
-| Script              | What it does                                              |
-| ------------------- | --------------------------------------------------------- |
-| `npm run dev`       | Start the Vite dev server                                 |
-| `npm run build`     | Type-check, then create a production build in `dist/`     |
-| `npm run preview`   | Serve the production build locally                        |
-| `npm run lint`      | ESLint                                                    |
-| `npm run typecheck` | `tsc -b` without emitting anything                        |
-| `npm test`          | Run the unit tests once (`npm run test:watch` to watch)   |
+| Script | What it does |
+| --- | --- |
+| `npm run build` | Checks types, builds the site and writes the HTML of every page |
+| `npm run preview` | Serves the build with the rules of the real hosting |
+| `npm test` | Unit and component tests |
+| `npm run test:e2e` | Browser tests against the build. The first time: `npx playwright install chromium` |
+| `npm run lint` | ESLint |
 
-Requires Node.js 20.19+ (or 22.12+).
-
-## Try it
-
-1. Open the home page, pick **Baku → Ganja**, a date and the number of passengers, press **Search**.
-2. Choose a departure and click **Select seats**, then pick the seats on the bus map.
-3. Fill in the passenger details. At the payment step, sign in — the **Google / Apple** buttons in the dialog log you in
-   as a demo traveler in one click.
-4. Press **Fill test card** (or type `4242 4242 4242 4242`, any future date, any CVC) and pay.
-5. Your e-ticket appears with a QR code. Find it again under **My tickets**, where it can also be cancelled.
-
-## How it works
-
-- **Timetable** — `src/lib/trips.ts` derives trips from a seed made of *route + date*. The same search always returns the
-  same departures, prices and occupied seats, so links are shareable and tests are stable. Distances come from city
-  coordinates, which keeps fares and durations consistent in both directions; premium buses are expresses and weekends
-  cost a little more.
-- **Persistence** — `src/lib/storage.ts` wraps `localStorage` (with an in-memory fallback) in a `useSyncExternalStore`
-  compatible store, so bookings and the session stay in sync across components and browser tabs.
-- **Seats** — availability is the timetable's sold seats plus the bookings made on this device, so a seat you just bought
-  (or cancelled) is reflected everywhere immediately.
-- **Translations** — `src/locales/en.json` is the source of truth; `t('…')` is type-checked against it. A test suite makes
-  sure Russian and Azerbaijani have exactly the same keys, all required plural forms, and the same `{{placeholders}}`.
-
-> This is demo software. Authentication is intentionally simple (see `src/lib/auth.ts`) and is **not** a substitute for a
-> real backend. Card details typed into the checkout are validated in the browser and then discarded.
+To try the purchase, choose any trip, press **Try the demo account** at the payment step and then **Fill test card**.
 
 ## Project structure
 
 ```
 src/
-├─ components/
-│  ├─ auth/       sign-in / sign-up dialog and its forms
-│  ├─ booking/    seat, passenger and payment steps, confirmation
-│  ├─ home/       route cards, "how it works", services, call to action
-│  ├─ layout/     navbar, footer, page header, scroll & focus handling
-│  ├─ search/     search form and the city combobox
-│  ├─ trips/      trip card, seat map, e-ticket, filters, fare calendar
-│  └─ ui/         buttons, dialog, fields, accordion, toasts …
-├─ context/       auth and toast providers
-├─ hooks/         small reusable hooks (focus trap, scroll lock, formatting …)
-├─ lib/           pure logic: trips, bookings, auth, validation, dates — all unit-tested
-├─ locales/       en / ru / az catalogues (+ parity tests)
-└─ pages/         route components (code-split with React.lazy)
+├─ components/      auth, booking, home, layout, map, search, trips, and ui for the shared basics
+├─ context/         sign-in and toast providers
+├─ hooks/           clock, search form, focus trap, formatting …
+├─ lib/             logic without React: timetable, bookings, auth, validation, dates
+├─ locales/         en, ru, az
+├─ pages/           one component per route, loaded on demand
+├─ entry-server.tsx renders pages at build time
+└─ routes.tsx       the route table shared by the browser and the build
+e2e/                browser tests
+scripts/            the prerendering step
 ```
 
 ## Deployment
 
-It is a static single-page app, so any static host works as long as unknown paths fall back to `index.html`:
+Any static hosting works. The rules for the booking pages are included for two:
 
-- **Vercel** — `vercel.json` is included; import the repository and deploy.
-- **Netlify** — `public/_redirects` is included.
-- **GitHub Pages** — needs a `404.html` copy of `index.html` (or switch to `HashRouter`).
+- **Vercel**: `vercel.json`. Import the repository and deploy.
+- **Netlify**: `public/_redirects`. Build command `npm run build`, publish directory `dist`.
+
+Both tell the build the address of the site. For a custom address set `VITE_SITE_URL` (see `.env.example`), because canonical
+links, `hreflang` and the sitemap need it.
+
+### Getting into Google
+
+1. Add the site in [Google Search Console](https://search.google.com/search-console) as a "URL prefix" property.
+2. Choose the "HTML tag" method, put the code into `VITE_GOOGLE_SITE_VERIFICATION`, deploy again and press "Verify".
+3. Open "Sitemaps" and submit `sitemap.xml`.
+
+## Limits
+
+Authentication is a demo: accounts live in the browser, with salted SHA-256 digests instead of passwords. It is not a
+substitute for a real backend. Card details are only validated and then dropped.
+
+The outline of the country comes from [Natural Earth](https://www.naturalearthdata.com/), public domain. The roads are
+© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the ODbL.
 
 ## License
 
