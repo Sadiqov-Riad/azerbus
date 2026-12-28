@@ -6,13 +6,15 @@
 
 **Intercity bus tickets for Azerbaijan**: choose a city on the map, pick your exact seat, pay and get a QR ticket.
 
+### [Open the live site](https://azerbus.vercel.app)
+
 [![CI](https://github.com/Sadiqov-Riad/bus-ticket/actions/workflows/ci.yml/badge.svg)](https://github.com/Sadiqov-Riad/bus-ticket/actions/workflows/ci.yml)
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-<img src="docs/screenshots/home.jpg" alt="Home page: a search form next to a map of Azerbaijan with bus routes" />
+<a href="https://azerbus.vercel.app"><img src="docs/screenshots/home.jpg" alt="Home page: a search form next to a map of Azerbaijan with bus routes" /></a>
 
 </div>
 
@@ -135,7 +137,7 @@ scripts/            the prerendering step
 
 Any static hosting works. The rules for the booking pages are included for two:
 
-- **Vercel**: `vercel.json`. Import the repository and deploy.
+- **Vercel**: `vercel.json`. Import the repository and deploy. The live site runs here, and every push to `main` updates it.
 - **Netlify**: `public/_redirects`. Build command `npm run build`, publish directory `dist`.
 
 Both tell the build the address of the site. For a custom address set `VITE_SITE_URL` (see `.env.example`), because canonical
