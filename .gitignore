@@ -27,3 +27,11 @@ coverage
 
 # Local tooling
 .claude/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Settings of one machine
+.env
+.env.local

@@ -1,8 +1,10 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuBan, LuCalendarX, LuTicket } from 'react-icons/lu';
+import SignInGate from '../components/auth/SignInGate';
 import Container from '../components/layout/Container';
 import PageHeader from '../components/layout/PageHeader';
+import PageMeta from '../components/layout/PageMeta';
 import TicketCard from '../components/trips/TicketCard';
 import Button from '../components/ui/Button';
 import EmptyState from '../components/ui/EmptyState';
@@ -10,8 +12,8 @@ import LinkButton from '../components/ui/LinkButton';
 import Modal from '../components/ui/Modal';
 import { useAuth } from '../hooks/useAuth';
 import { useBookings } from '../hooks/useBookings';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFormat } from '../hooks/useFormat';
+import { useNow } from '../hooks/useNow';
 import { useToast } from '../hooks/useToast';
 import { bookingPhase, cancelBooking, canCancel, departureOf, type Booking, type BookingPhase } from '../lib/bookings';
 import { cn } from '../lib/cn';
@@ -31,9 +33,8 @@ function groupBookings(bookings: readonly Booking[], now: Date): Record<BookingP
 
 export default function Account() {
   const { t } = useTranslation();
-  useDocumentTitle(t('account.title'));
 
-  const { user, openAuth } = useAuth();
+  const { user } = useAuth();
   const bookings = useBookings();
   const toast = useToast();
   const { city, date, price } = useFormat();
@@ -41,7 +42,7 @@ export default function Account() {
   // The target outlives the dialog so its text does not vanish while the dialog fades out.
   const [target, setTarget] = useState<Booking | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [now] = useState(() => new Date());
+  const now = useNow();
 
   const groups = useMemo(
     () => groupBookings(user ? bookings.filter((booking) => booking.userId === user.id) : [], now),
@@ -51,16 +52,10 @@ export default function Account() {
   if (!user) {
     return (
       <>
+        <PageMeta title={t('account.title')} noindex />
         <PageHeader title={t('account.title')} />
         <Container className="py-12 sm:py-16">
-          <EmptyState icon={LuTicket} title={t('account.gate.title')} text={t('account.gate.text')}>
-            <Button size="lg" onClick={() => openAuth('signin')}>
-              {t('nav.signIn')}
-            </Button>
-            <Button size="lg" variant="secondary" onClick={() => openAuth('signup')}>
-              {t('nav.signUp')}
-            </Button>
-          </EmptyState>
+          <SignInGate />
         </Container>
       </>
     );
@@ -81,8 +76,9 @@ export default function Account() {
 
   const confirmCancel = () => {
     if (!target) return;
-    cancelBooking(target.id);
-    toast.show(t('account.cancelledToast', { id: target.id }), 'info');
+    // The dialog may have been open past the deadline, so the outcome is checked rather than assumed.
+    if (cancelBooking(target.id)) toast.show(t('account.cancelledToast', { id: target.id }), 'info');
+    else toast.show(t('account.cancelClosed'), 'error');
     setConfirmOpen(false);
   };
 
@@ -90,6 +86,7 @@ export default function Account() {
 
   return (
     <>
+      <PageMeta title={t('account.title')} noindex />
       <PageHeader title={t('account.title')} subtitle={t('account.greeting', { name: user.name.split(' ')[0] })} />
 
       <Container className="py-10 sm:py-14">
@@ -98,7 +95,7 @@ export default function Account() {
             role="tablist"
             aria-label={t('account.title')}
             onKeyDown={handleTabKeys}
-            className="mb-8 grid grid-cols-3 gap-1 rounded-2xl bg-neutral-200/60 p-1"
+            className="mb-8 grid grid-cols-[auto_auto_auto] border-b border-ink-300"
           >
             {TABS.map((name) => (
               <button
@@ -111,15 +108,15 @@ export default function Account() {
                 tabIndex={tab === name ? 0 : -1}
                 onClick={() => setTab(name)}
                 className={cn(
-                  'flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all',
-                  tab === name ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-600 hover:text-neutral-900',
+                  '-mb-px flex flex-col items-center justify-center gap-1 border-b-[3px] pb-2.5 text-[0.9375rem] font-semibold transition-colors sm:h-12 sm:flex-row sm:gap-2 sm:pb-0 sm:text-lg',
+                  tab === name ? 'border-route text-ink-900' : 'border-transparent text-ink-600 hover:text-ink-900',
                 )}
               >
                 {t(`account.tabs.${name}`)}
                 <span
                   className={cn(
-                    'rounded-full px-2 py-0.5 text-xs tabular-nums',
-                    tab === name ? 'bg-brand-50 text-brand-700' : 'bg-neutral-200 text-neutral-600',
+                    'rounded-full px-2 py-0.5 text-sm tabular-nums',
+                    tab === name ? 'bg-ink-900 text-on-ink' : 'bg-ink-100 text-ink-600',
                   )}
                 >
                   {groups[name].length}
@@ -149,7 +146,7 @@ export default function Account() {
                     {booking.status === 'confirmed' && tab === 'upcoming' && (
                       <div className="mt-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
                         {!canCancel(booking, now) && (
-                          <p className="text-xs text-neutral-500">{t('account.cancelClosed')}</p>
+                          <p className="text-sm text-ink-500">{t('account.cancelClosed')}</p>
                         )}
                         <Button variant="secondary" size="sm" disabled={!canCancel(booking, now)} onClick={() => askToCancel(booking)}>
                           {t('account.cancel')}
@@ -173,7 +170,7 @@ export default function Account() {
           target
             ? t('account.confirm.text', {
                 id: target.id,
-                route: `${city(target.from)} → ${city(target.to)}`,
+                route: `${city(target.from)} – ${city(target.to)}`,
                 date: date(target.date, 'short'),
                 amount: price(target.total),
               })

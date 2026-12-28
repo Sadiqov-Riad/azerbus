@@ -1,5 +1,6 @@
-import { distanceKm, isCityId, type CityId } from './cities';
+import { isCityId, type CityId } from './cities';
 import { combineDateTime, minutesToTime, parseISODate } from './dates';
+import { distanceKm } from './roads';
 
 /**
  * Deterministic trip "backend".
@@ -21,7 +22,8 @@ export const CLASS_AMENITIES: Record<BusClass, readonly Amenity[]> = {
   premium: ['wifi', 'charging', 'snacks', 'tv'],
 };
 
-const PRICE_FACTOR: Record<BusClass, number> = { standard: 1, comfort: 1.3, premium: 1.7 };
+/** Fare of a class relative to Standard. */
+export const PRICE_FACTOR: Record<BusClass, number> = { standard: 1, comfort: 1.3, premium: 1.7 };
 
 /** Demand pricing by weekday, Sunday first (Date#getDay): weekend trips cost a little more. */
 const WEEKDAY_DEMAND = [1.1, 1, 1, 1, 1, 1.1, 1.05] as const;
@@ -133,8 +135,25 @@ function timetable(from: CityId, to: CityId) {
 
 /** Facts about a route that do not depend on the date. */
 export function routeSummary(from: CityId, to: CityId) {
-  const { km, durationMin, count } = timetable(from, to);
-  return { distanceKm: km, durationMin, fromPrice: basePrice(km), dailyDepartures: count };
+  const { km, durationMin, latest, count } = timetable(from, to);
+  return {
+    distanceKm: km,
+    durationMin,
+    fromPrice: basePrice(km),
+    dailyDepartures: count,
+    // Real departures differ by up to 15 minutes from day to day.
+    firstDeparture: minutesToTime(FIRST_DEPARTURE),
+    lastDeparture: minutesToTime(latest),
+  };
+}
+
+/** Weekday fare and travel time of one class. */
+export function classFare(from: CityId, to: CityId, busClass: BusClass) {
+  const { km, durationMin } = timetable(from, to);
+  return {
+    price: roundToHalf(basePrice(km) * PRICE_FACTOR[busClass]),
+    durationMin: roundToFive(durationMin * DURATION_FACTOR[busClass]),
+  };
 }
 
 export function makeTripId(trip: Pick<Trip, 'from' | 'to' | 'date' | 'departure' | 'busClass'>): string {

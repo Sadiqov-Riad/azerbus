@@ -2,21 +2,25 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuPencil } from 'react-icons/lu';
 import { useSearchParams } from 'react-router-dom';
-import RouteGrid from '../components/home/RouteGrid';
+import RouteList from '../components/home/RouteList';
 import Container from '../components/layout/Container';
 import PageHeader from '../components/layout/PageHeader';
+import PageMeta from '../components/layout/PageMeta';
 import SearchForm from '../components/search/SearchForm';
 import TripResults from '../components/trips/TripResults';
 import SectionHeading from '../components/ui/SectionHeading';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFormat } from '../hooks/useFormat';
+import { useSearchForm } from '../hooks/useSearchForm';
 import { cn } from '../lib/cn';
-import { parseSearchParams } from '../lib/search';
+import { parseSearchParams, type SearchQuery } from '../lib/search';
+
+function TicketSearch({ initial }: { initial: SearchQuery }) {
+  return <SearchForm search={useSearchForm(initial)} />;
+}
 
 export default function Tickets() {
   const { t } = useTranslation();
   const { city, date } = useFormat();
-  useDocumentTitle(t('tickets.title'));
 
   const [params] = useSearchParams();
   const query = parseSearchParams(params);
@@ -32,6 +36,7 @@ export default function Tickets() {
 
   return (
     <>
+      <PageMeta title={t('seo.tickets.title')} description={t('seo.tickets.description')} />
       <PageHeader title={t('tickets.title')} subtitle={t('tickets.subtitle')} overlap />
 
       <Container className="relative z-10 -mt-20 sm:-mt-24">
@@ -39,24 +44,24 @@ export default function Tickets() {
           <button
             type="button"
             onClick={() => setEditedKey(formKey)}
-            className="flex w-full items-center justify-between gap-4 rounded-3xl bg-white p-4 text-left shadow-lift ring-1 ring-neutral-900/5 md:hidden"
+            className="flex w-full items-center justify-between gap-4 rounded-lg bg-surface p-4 text-left shadow-lift md:hidden"
           >
             <span className="min-w-0">
-              <span className="block truncate text-lg font-bold text-neutral-900">
-                {city(from)} → {city(to)}
+              <span className="block truncate text-lg font-bold text-ink-900">
+                {city(from)} – {city(to)}
               </span>
-              <span className="block truncate text-sm text-neutral-600">
-                {date(query.date)} · {t('search.passengerCount', { count: query.passengers })}
+              <span className="block truncate text-sm text-ink-600">
+                {date(query.date)}, {t('search.passengerCount', { count: query.passengers })}
               </span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5 rounded-xl bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700">
+            <span className="flex shrink-0 items-center gap-1.5 rounded-md bg-mist px-3 py-2 text-sm font-semibold text-ink-900">
               <LuPencil className="size-4" aria-hidden />
               {t('tickets.changeSearch')}
             </span>
           </button>
         )}
         <div className={cn(hasSearch && !editing && 'max-md:hidden')}>
-          <SearchForm key={formKey} initial={query} />
+          <TicketSearch key={formKey} initial={query} />
         </div>
       </Container>
 
@@ -64,9 +69,9 @@ export default function Tickets() {
         {hasSearch ? (
           <TripResults from={from} to={to} date={query.date} passengers={query.passengers} />
         ) : (
-          <div className="space-y-10">
-            <SectionHeading title={t('tickets.start.title')} description={t('tickets.start.text')} className="pt-2" />
-            <RouteGrid />
+          <div className="grid gap-8 lg:grid-cols-[24.5rem_minmax(0,1fr)] lg:gap-10">
+            <SectionHeading title={t('tickets.start.title')} description={t('tickets.start.text')} />
+            <RouteList />
           </div>
         )}
       </Container>

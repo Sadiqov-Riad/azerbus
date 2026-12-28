@@ -1,5 +1,5 @@
 import { timeToMinutes } from './dates';
-import type { BusClass, Trip } from './trips';
+import { BUS_CLASSES, type BusClass, type Trip } from './trips';
 
 export const SORT_KEYS = ['earliest', 'cheapest', 'fastest'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
@@ -46,6 +46,43 @@ export function sortTrips(trips: readonly Trip[], key: SortKey): Trip[] {
     fastest: (a, b) => a.durationMin - b.durationMin || byDeparture(a, b),
   };
   return [...trips].sort(compare[key]);
+}
+
+// ── URL ──────────────────────────────────────────────────────────────────────
+// Sorting and filters live in the query string (`?sort=cheapest&class=comfort,premium`), so they
+// survive a reload, the Back button and sharing the link.
+
+export interface TripView extends TripFilters {
+  sort: SortKey;
+}
+
+export const DEFAULT_SORT: SortKey = 'earliest';
+
+/** Keeps only known values, in their canonical order. */
+const pick = <T extends string>(allowed: readonly T[], raw: string | null): T[] => {
+  const values: readonly string[] = raw?.split(',') ?? [];
+  return allowed.filter((item) => values.includes(item));
+};
+
+export function parseTripView(params: URLSearchParams): TripView {
+  return {
+    sort: SORT_KEYS.find((key) => key === params.get('sort')) ?? DEFAULT_SORT,
+    classes: pick(BUS_CLASSES, params.get('class')),
+    periods: pick(DAY_PERIODS, params.get('time')),
+  };
+}
+
+/** Returns a copy of `params` with the view written into it; defaults are left out of the URL. */
+export function withTripView(params: URLSearchParams, view: TripView): URLSearchParams {
+  const next = new URLSearchParams(params);
+  const write = (key: string, value: string) => {
+    if (value) next.set(key, value);
+    else next.delete(key);
+  };
+  write('sort', view.sort === DEFAULT_SORT ? '' : view.sort);
+  write('class', view.classes.join(','));
+  write('time', view.periods.join(','));
+  return next;
 }
 
 /** Adds or removes `value` from a list – used by the filter chips. */

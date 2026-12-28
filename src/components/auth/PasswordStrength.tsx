@@ -22,11 +22,11 @@ export default function PasswordStrength({ password }: { password: string }) {
         {([1, 2, 3, 4] as const).map((step) => (
           <span
             key={step}
-            className={cn('h-1.5 flex-1 rounded-full bg-neutral-200 transition-colors', step <= score && BAR_COLORS[score])}
+            className={cn('h-1.5 flex-1 rounded-full bg-ink-200 transition-colors', step <= score && BAR_COLORS[score])}
           />
         ))}
       </div>
-      <span className="w-14 text-right text-xs font-medium text-neutral-600" aria-hidden>
+      <span className="w-14 text-right text-sm font-medium text-ink-600" aria-hidden>
         {label}
       </span>
     </div>

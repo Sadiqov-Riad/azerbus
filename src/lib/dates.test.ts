@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { addDays, combineDateTime, minutesToTime, parseISODate, timeToMinutes, toISODate, todayISO } from './dates';
 
 describe('dates', () => {
-  it('round-trips local dates without touching UTC', () => {
-    const date = new Date(2026, 0, 1, 0, 30); // just after local midnight
-    expect(toISODate(date)).toBe('2026-01-01');
-    expect(todayISO(date)).toBe('2026-01-01');
+  it('formats a date by its calendar day', () => {
+    expect(toISODate(new Date(2026, 0, 1, 0, 30))).toBe('2026-01-01');
+  });
+
+  it('takes "today" from Azerbaijan, not from the device', () => {
+    expect(todayISO(new Date('2026-12-31T19:59:00Z'))).toBe('2026-12-31'); // 23:59 in Baku
+    expect(todayISO(new Date('2026-12-31T20:00:00Z'))).toBe('2027-01-01'); // midnight in Baku
   });
 
   it('parses only real calendar dates', () => {
@@ -29,10 +32,8 @@ describe('dates', () => {
     expect(minutesToTime(0)).toBe('00:00');
   });
 
-  it('combines a date and a time', () => {
-    const date = combineDateTime('2026-10-05', '08:30');
-    expect([date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes()]).toEqual([
-      2026, 9, 5, 8, 30,
-    ]);
+  it('reads a date and a time as Azerbaijani wall-clock time', () => {
+    expect(combineDateTime('2026-10-05', '08:30').toISOString()).toBe('2026-10-05T04:30:00.000Z');
+    expect(combineDateTime('2026-10-05', '02:00').toISOString()).toBe('2026-10-04T22:00:00.000Z');
   });
 });

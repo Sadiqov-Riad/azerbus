@@ -8,5 +8,5 @@ interface LinkButtonProps extends LinkProps {
 }
 
 export default function LinkButton({ variant, size, fullWidth, className, ...rest }: LinkButtonProps) {
-  return <Link className={buttonClasses({ variant, size, fullWidth, className })} {...rest} />;
+  return <Link viewTransition className={buttonClasses({ variant, size, fullWidth, className })} {...rest} />;
 }

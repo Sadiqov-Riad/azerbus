@@ -4,16 +4,16 @@ interface ServiceCardProps {
   icon: IconType;
   title: string;
   description: string;
+  /** `h2` directly under the page title, `h3` inside a section with a heading of its own. */
+  heading?: 'h2' | 'h3';
 }
 
-export default function ServiceCard({ icon: Icon, title, description }: ServiceCardProps) {
+export default function ServiceCard({ icon: Icon, title, description, heading: Heading = 'h3' }: ServiceCardProps) {
   return (
-    <article className="group h-full rounded-3xl border border-neutral-200 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-7">
-      <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white">
-        <Icon className="size-6" aria-hidden />
-      </span>
-      <h3 className="mt-5 text-lg font-bold text-neutral-900">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-neutral-600">{description}</p>
+    <article className="border-t-2 border-ink-900 pt-5">
+      <Icon className="size-7 text-ink-900" aria-hidden />
+      <Heading className="mt-4 text-xl font-bold text-ink-900">{title}</Heading>
+      <p className="mt-1.5 text-pretty text-ink-600">{description}</p>
     </article>
   );
 }

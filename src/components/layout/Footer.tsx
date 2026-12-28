@@ -1,35 +1,30 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaFacebookF, FaInstagram, FaXTwitter, FaYoutube } from 'react-icons/fa6';
+import { FaGithub } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
-import logo from '../../assets/logo.webp';
-import payCard from '../../assets/pay-card.webp';
-import payMastercard from '../../assets/pay-mastercard.webp';
-import payPaypal from '../../assets/pay-paypal.webp';
+import payMastercard from '../../assets/pay-mastercard.svg';
+import payVisa from '../../assets/pay-visa.svg';
 import { useAuth } from '../../hooks/useAuth';
 import { useFormat } from '../../hooks/useFormat';
 import { POPULAR_ROUTES } from '../../lib/cities';
+import { routePath } from '../../lib/routePages';
+import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from '../../lib/languages';
+import { SOURCE_URL } from '../../lib/site';
 import Container from './Container';
-
-const SOCIAL = [
-  { name: 'Instagram', href: 'https://www.instagram.com/', icon: FaInstagram },
-  { name: 'Facebook', href: 'https://www.facebook.com/', icon: FaFacebookF },
-  { name: 'YouTube', href: 'https://www.youtube.com/', icon: FaYoutube },
-  { name: 'X', href: 'https://x.com/', icon: FaXTwitter },
-] as const;
+import LanguageLink from './LanguageLink';
+import Logo from './Logo';
 
 const PAYMENTS = [
-  { name: 'Mastercard', src: payMastercard },
-  { name: 'Card', src: payCard },
-  { name: 'PayPal', src: payPaypal },
+  { name: 'Visa', src: payVisa, width: 43, height: 14 },
+  { name: 'Mastercard', src: payMastercard, width: 36, height: 22 },
 ] as const;
 
-const linkClass = 'text-sm text-neutral-400 transition-colors hover:text-white';
+const linkClass = 'text-ink-700 transition-colors hover:text-white hover:underline';
 
 function FooterColumn({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="text-sm font-semibold tracking-wide text-white">{title}</h2>
+      <h2 className="text-lg font-bold text-white">{title}</h2>
       <ul className="mt-4 space-y-3">{children}</ul>
     </div>
   );
@@ -41,44 +36,39 @@ export default function Footer() {
   const { city } = useFormat();
 
   return (
-    <footer className="bg-neutral-950 text-neutral-400 print:hidden">
+    <footer className="theme-dark bg-night text-ink-700 print:hidden">
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="sm:col-span-2 lg:col-span-5">
-            <Link to="/" className="inline-block rounded-lg">
-              <img src={logo} alt="BakuBus" width={480} height={194} className="h-12 w-auto" />
+            <Link viewTransition to="/" className="inline-block rounded-md">
+              <Logo className="text-white" />
             </Link>
-            <p className="mt-5 max-w-md text-sm leading-relaxed">{t('footer.description')}</p>
-            <ul className="mt-6 flex gap-3">
-              {SOCIAL.map(({ name, href, icon: Icon }) => (
-                <li key={name}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={t('footer.followOn', { network: name })}
-                    className="grid size-10 place-items-center rounded-xl bg-white/5 text-neutral-300 transition-colors hover:bg-brand-600 hover:text-white"
-                  >
-                    <Icon className="size-4" aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 max-w-md text-pretty">{t('footer.description')}</p>
+            <p className="mt-3 max-w-md text-pretty text-white">{t('footer.demo')}</p>
+            <a
+              href={SOURCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex h-10 items-center gap-2 rounded-md px-4 font-bold text-white ring-1 ring-white/40 transition-colors ring-inset hover:bg-white/10 hover:ring-white"
+            >
+              <FaGithub className="size-4" aria-hidden />
+              {t('footer.sourceCode')}
+            </a>
           </div>
 
           <FooterColumn title={t('footer.quickLinks')} className="lg:col-span-2">
             <li>
-              <Link to="/about" className={linkClass}>
+              <Link viewTransition to="/about" className={linkClass}>
                 {t('footer.aboutUs')}
               </Link>
             </li>
             <li>
-              <Link to="/account" className={linkClass}>
+              <Link viewTransition to="/account" className={linkClass}>
                 {t('footer.myAccount')}
               </Link>
             </li>
             <li>
-              <Link to="/tickets" className={linkClass}>
+              <Link viewTransition to="/tickets" className={linkClass}>
                 {t('footer.reserveTicket')}
               </Link>
             </li>
@@ -94,7 +84,7 @@ export default function Footer() {
           <FooterColumn title={t('footer.topRoutes')} className="lg:col-span-3">
             {POPULAR_ROUTES.slice(0, 4).map(({ from, to }) => (
               <li key={`${from}-${to}`}>
-                <Link to={`/tickets?from=${from}&to=${to}`} className={linkClass}>
+                <Link viewTransition to={routePath({ from, to })} className={linkClass}>
                   {city(from)} – {city(to)}
                 </Link>
               </li>
@@ -103,34 +93,43 @@ export default function Footer() {
 
           <FooterColumn title={t('footer.supportLinks')} className="lg:col-span-2">
             <li>
-              <Link to="/privacy" className={linkClass}>
+              <Link viewTransition to="/privacy" className={linkClass}>
                 {t('footer.privacyPolicy')}
               </Link>
             </li>
             <li>
-              <Link to="/terms" className={linkClass}>
+              <Link viewTransition to="/terms" className={linkClass}>
                 {t('footer.termsConditions')}
               </Link>
             </li>
             <li>
-              <Link to="/faq#contact" className={linkClass}>
+              <Link viewTransition to="/faq#contact" className={linkClass}>
                 {t('footer.helpSupport')}
               </Link>
             </li>
             <li>
-              <Link to="/faq" className={linkClass}>
+              <Link viewTransition to="/faq" className={linkClass}>
                 {t('footer.faqs')}
               </Link>
             </li>
           </FooterColumn>
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-neutral-400">{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+        <div className="mt-12 flex flex-col gap-5 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm">{t('footer.copyright')}</p>
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label={t('common.language')}>
+            {SUPPORTED_LANGUAGES.map((language) => (
+              <li key={language}>
+                <LanguageLink language={language} className={linkClass}>
+                  {LANGUAGE_NAMES[language]}
+                </LanguageLink>
+              </li>
+            ))}
+          </ul>
           <ul className="flex items-center gap-2" aria-label={t('footer.payments')}>
-            {PAYMENTS.map(({ name, src }) => (
-              <li key={name} className="rounded-md bg-white px-1.5 py-1">
-                <img src={src} alt={name} height={72} className="h-6 w-auto" />
+            {PAYMENTS.map(({ name, ...image }) => (
+              <li key={name} className="grid h-9 w-14 place-items-center rounded-sm bg-white">
+                <img {...image} alt={name} loading="lazy" />
               </li>
             ))}
           </ul>

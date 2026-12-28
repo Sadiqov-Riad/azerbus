@@ -1,13 +1,60 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/overpass";
+
+/* `data-theme` is set on <html> by the script in index.html. Paper is always light. */
+@custom-variant dark {
+  @media screen {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+      @slot;
+    }
+  }
+}
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens
-   Brand colour is sampled from the logo (#dd2717).
+   Design tokens: a road map
+
+   sea / land   the two surfaces, taken from the route map
+   ink          text and lines, a blue-black instead of plain grey
+   brand        reserved for the chosen route and for the main action
+                on a screen
+   surface …    what a colour is for instead of what it looks like;
+                these and the scales above change in the dark theme
+   Overpass is drawn after highway signs and covers Azerbaijani
+   letters, Cyrillic and the manat sign.
    ────────────────────────────────────────────────────────────── */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  --font-sans: "Overpass Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
+
+  --color-sea: #d3e4ec;
+  --color-land: #e4ebe9;
+  --color-mist: #eff5f7;
+
+  --color-page: #fff;
+  /* Cards, fields, menus and dialogs. */
+  --color-surface: #fff;
+  /* The country on the map. */
+  --color-country: #fff;
+  /* The chosen route as a line, and red as text. */
+  --color-route: #dd2717;
+  --color-accent: #b81e11;
+  /* Text on `ink-900`, which turns light in the dark theme. */
+  --color-on-ink: #fff;
+  /* Dark in both themes: the footer, messages and the shade behind a dialog. */
+  --color-night: #12303d;
+  --color-scrim: #0b212b;
+
+  --color-ink-50: #f3f7f8;
+  --color-ink-100: #e7eef1;
+  --color-ink-200: #d3dfe4;
+  --color-ink-300: #b3c5cd;
+  --color-ink-400: #8fa6b0;
+  --color-ink-500: #546f7b;
+  --color-ink-600: #46616d;
+  --color-ink-700: #33505c;
+  --color-ink-800: #1f404e;
+  --color-ink-900: #12303d;
+  --color-ink-950: #0b212b;
 
   --color-brand-50: #fff3f1;
   --color-brand-100: #ffe3df;
@@ -21,50 +68,109 @@
   --color-brand-900: #7e1e17;
   --color-brand-950: #440b07;
 
-  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -10px rgb(16 24 40 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.04), 0 24px 48px -20px rgb(16 24 40 / 0.22);
-  --shadow-brand: 0 10px 24px -8px rgb(221 39 23 / 0.45);
+  /* Only for things that float above the page: menus, dialogs, the search panel. */
+  --shadow-lift: 0 18px 40px -22px rgb(18 48 61 / 0.55), 0 2px 6px rgb(18 48 61 / 0.08);
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 0.45s ease-out both;
-  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  --animate-drive: drive 2.4s linear infinite;
+  --animate-draw: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-drive: drive 3s cubic-bezier(0.45, 0, 0.35, 1) 0.35s both;
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: scale(0.85);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
+  /* For an element with an `offset-path`: from one end to the other, then out of sight. */
   @keyframes drive {
     from {
-      background-position: 0 0;
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    8%,
+    90% {
+      opacity: 1;
     }
     to {
-      background-position: -28px 0;
+      offset-distance: 100%;
+      opacity: 0;
     }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      scale: 0.8;
+    }
+  }
+
+  /* For a path with pathLength="1" and a dash as long as the path itself. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Dark theme: the same map at night
+
+   The ink scale is turned around, so `text-ink-900` stays the strongest
+   text and `border-ink-200` the faintest line. `.theme-dark` applies the
+   colours to one part of the page whatever the theme, e.g. the footer.
+   ────────────────────────────────────────────────────────────── */
+@media screen {
+  [data-theme="dark"],
+  .theme-dark {
+    --color-sea: #091921;
+    --color-land: #10262f;
+    --color-mist: #17343f;
+
+    --color-page: #0c1f28;
+    --color-surface: #122b37;
+    --color-country: #1b3a47;
+    --color-route: #ff5a48;
+    --color-accent: #ff9184;
+    --color-on-ink: #0c1f28;
+
+    --color-ink-50: #0f2530;
+    --color-ink-100: #1c3b48;
+    --color-ink-200: #2a4b59;
+    --color-ink-300: #3f6271;
+    --color-ink-400: #6b8998;
+    --color-ink-500: #93adb9;
+    --color-ink-600: #a9c0ca;
+    --color-ink-700: #c2d4dc;
+    --color-ink-800: #dbe7ec;
+    --color-ink-900: #f1f6f8;
+    --color-ink-950: #fff;
+
+    --color-brand-50: #3a1c19;
+    --color-brand-100: #4a231f;
+
+    --color-red-50: #3a1a1a;
+    --color-red-700: #ff9c90;
+    --color-emerald-50: #0f3a30;
+    --color-emerald-100: #124437;
+    --color-emerald-600: #4fd6a0;
+    --color-emerald-700: #6fe0b0;
+    --color-amber-50: #352a12;
+    --color-amber-200: #5f4b1d;
+    --color-amber-700: #fbc768;
+    --color-amber-800: #f3d79b;
+    --color-amber-900: #ffe3ab;
+
+    --shadow-lift: 0 18px 40px -18px rgb(0 0 0 / 0.7), 0 0 0 1px var(--color-ink-200);
+  }
+
+  [data-theme="dark"] {
+    --color-night: #07151c;
+    --color-scrim: #02080b;
+    color-scheme: dark;
   }
 }
 
@@ -79,31 +185,30 @@
 
   @media (min-width: 1024px) {
     :root {
-      --nav-h: 4.5rem;
+      --nav-h: 4.75rem;
     }
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--nav-h) + 1rem);
     scrollbar-width: thin;
-    scrollbar-color: var(--color-neutral-300) transparent;
+    scrollbar-color: var(--color-ink-300) transparent;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    @apply bg-neutral-50 font-sans text-neutral-800 antialiased;
+    @apply bg-page font-sans text-ink-800 antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Tailwind v4 defaults borders to currentColor – restore a soft neutral default. */
+  /* Tailwind v4 defaults borders to currentColor – restore a soft default. */
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-neutral-200);
+    border-color: var(--color-ink-200);
   }
 
   button:not(:disabled),
@@ -114,13 +219,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 3px solid var(--color-ink-900);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--color-brand-100);
-    color: var(--color-brand-900);
+    background: var(--color-ink-900);
+    color: var(--color-on-ink);
   }
 
   /* Native date input: keep the picker icon but make it match the UI. */
@@ -133,9 +238,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     ::before,
     ::after {
@@ -156,12 +258,85 @@
   }
 }
 
-/* Dashed "road" line used on route cards and the page banner. */
-@utility road-dash {
-  background-image: linear-gradient(90deg, currentColor 50%, transparent 50%);
-  background-size: 14px 2px;
-  background-repeat: repeat-x;
-  background-position: center;
+/* The road between two stops is built while it scrolls into view. Browsers without scroll-driven animations show it finished. */
+@utility road-in-view {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: road linear both;
+      animation-timeline: view();
+      transform-origin: top left;
+      --road-from: 1 0;
+      @variant md {
+        --road-from: 0 1;
+      }
+    }
+  }
+}
+
+@keyframes road {
+  from {
+    scale: var(--road-from);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Page transitions
+
+   Router links ask for a view transition: the content fades while the
+   header stays put. Changing the theme uncovers the new colours in a
+   circle that grows from the button (see lib/theme.ts).
+   ────────────────────────────────────────────────────────────── */
+html:not(.theme-switching) [data-site-header] {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.12s ease-in both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+.theme-switching {
+  &::view-transition-old(root) {
+    animation: none;
+  }
+  &::view-transition-new(root) {
+    animation: uncover 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+    mix-blend-mode: normal;
+  }
+  & * {
+    transition: none !important;
+  }
+}
+
+@keyframes uncover {
+  from {
+    clip-path: circle(0 at var(--switch-x) var(--switch-y));
+  }
+  to {
+    clip-path: circle(var(--switch-r) at var(--switch-x) var(--switch-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 @media print {

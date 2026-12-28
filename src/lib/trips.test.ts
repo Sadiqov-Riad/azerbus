@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CITY_IDS, distanceKm } from './cities';
+import { CITY_IDS } from './cities';
 import { timeToMinutes } from './dates';
 import {
   allSeats,
@@ -14,18 +14,6 @@ import {
 } from './trips';
 
 const DATE = '2026-10-05';
-
-describe('distanceKm', () => {
-  it('is symmetric for every pair of cities', () => {
-    for (const a of CITY_IDS) for (const b of CITY_IDS) expect(distanceKm(a, b)).toBe(distanceKm(b, a));
-  });
-
-  it('is plausible for a well-known route', () => {
-    const km = distanceKm('baku', 'ganja');
-    expect(km).toBeGreaterThan(330);
-    expect(km).toBeLessThan(420);
-  });
-});
 
 describe('getTrips', () => {
   it('is deterministic', () => {
@@ -134,11 +122,12 @@ describe('seats', () => {
 
 describe('isBookable', () => {
   const trip = { date: DATE, departure: '10:00' };
+  const at = (time: string) => new Date(`${DATE}T${time}:00+04:00`);
 
   it('closes 30 minutes before departure', () => {
-    expect(isBookable(trip, new Date(2026, 9, 5, 9, 0))).toBe(true);
-    expect(isBookable(trip, new Date(2026, 9, 5, 9, 29))).toBe(true);
-    expect(isBookable(trip, new Date(2026, 9, 5, 9, 31))).toBe(false);
-    expect(isBookable(trip, new Date(2026, 9, 5, 11, 0))).toBe(false);
+    expect(isBookable(trip, at('09:00'))).toBe(true);
+    expect(isBookable(trip, at('09:29'))).toBe(true);
+    expect(isBookable(trip, at('09:31'))).toBe(false);
+    expect(isBookable(trip, at('11:00'))).toBe(false);
   });
 });

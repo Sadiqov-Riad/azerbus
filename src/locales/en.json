@@ -1,7 +1,6 @@
 {
   "meta": {
-    "title": "BakuBus — Intercity bus tickets in Azerbaijan",
-    "siteName": "BakuBus"
+    "title": "{{brand}} — Intercity bus tickets in Azerbaijan"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -10,15 +9,18 @@
     "continue": "Continue",
     "loading": "Loading…",
     "language": "Language",
+    "darkTheme": "Switch to dark theme",
+    "lightTheme": "Switch to light theme",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mainNavigation": "Main navigation",
     "perPassenger": "per passenger",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "breadcrumbs": "Breadcrumbs",
+    "home": "Home"
   },
   "nav": {
-    "home": "Home",
     "about": "About",
     "tickets": "Tickets",
     "services": "Services",
@@ -26,7 +28,8 @@
     "signUp": "Sign up",
     "myTickets": "My tickets",
     "signOut": "Sign out",
-    "accountMenu": "Account menu"
+    "accountMenu": "Account menu",
+    "help": "Help"
   },
   "cities": {
     "baku": "Baku",
@@ -59,15 +62,11 @@
     }
   },
   "hero": {
-    "subtitle": "Get your bus tickets",
-    "titleLead": "Find the best bus",
-    "titleAccent": "for your trip",
-    "lead": "Compare departures across Azerbaijan, pick your exact seat and get an e-ticket in under two minutes.",
-    "trust": {
-      "payment": "Secure payment",
-      "eTicket": "Instant e-ticket",
-      "cancel": "Free cancellation"
-    }
+    "title": "By bus across Azerbaijan"
+  },
+  "map": {
+    "destination": "Choose a destination on the map",
+    "network": "Map of the cities {{brand}} connects"
   },
   "search": {
     "label": "Search for buses",
@@ -87,25 +86,19 @@
       "sameCity": "Departure and arrival cities must be different.",
       "date": "Choose a travel date.",
       "pastDate": "The travel date can't be in the past."
-    }
+    },
+    "submitFrom": "Buses from {{price}}"
   },
   "routes": {
-    "eyebrow": "Popular right now",
-    "title1": "Top search",
-    "title2": "routes",
-    "description": "The most booked connections this week. Pick one and choose your seat.",
-    "from": "From",
-    "to": "To",
-    "startingFrom": "Starting from",
+    "title": "Popular routes",
+    "description": "Prices are for one passenger in Standard class.",
+    "fromPrice": "from {{price}}",
     "daily_one": "{{count}} departure a day",
     "daily_other": "{{count}} departures a day",
-    "distance": "{{km}} km",
-    "reserve": "Reserve seat"
+    "distance": "{{km}} km"
   },
   "how": {
-    "eyebrow": "How it works",
-    "title1": "Book your seat in",
-    "title2": "3 easy steps",
+    "title": "Book your seat in three steps",
     "step1": {
       "title": "Search your route",
       "text": "Tell us where you're heading and when. We list every departure with its price and free seats."
@@ -116,18 +109,15 @@
     },
     "step3": {
       "title": "Pay and go",
-      "text": "Pay securely and get an e-ticket with a QR code. Just show it on your phone when boarding."
+      "text": "Pay by card and get an e-ticket with a QR code. Show it on your phone when boarding."
     }
   },
   "services": {
-    "eyebrow": "Why BakuBus",
-    "title1": "Our",
-    "title2": "Services",
-    "description": "Everything you need for a smooth trip, from booking to boarding.",
+    "title": "Our services",
     "pageSubtitle": "Everything we do to make your journey smoother.",
     "securePayment": {
-      "title": "Secure payment",
-      "description": "Pay by card through an encrypted checkout. We never store your card details."
+      "title": "Simple payment",
+      "description": "Pay by card in one short form. Card details are never stored."
     },
     "refundPolicy": {
       "title": "Flexible refunds",
@@ -150,9 +140,11 @@
       "description": "Wi-Fi, USB charging, snacks and entertainment on Comfort and Premium buses."
     },
     "onboard": {
-      "title1": "On-board",
-      "title2": "amenities",
-      "description": "What you get depends on the bus class you choose."
+      "title": "On-board amenities",
+      "description": "What you get depends on the bus class you choose.",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "amenity": "Amenity"
     }
   },
   "cta": {
@@ -161,7 +153,7 @@
     "button": "Find tickets"
   },
   "footer": {
-    "description": "BakuBus makes intercity travel across Azerbaijan simple: compare departures, choose your seat and travel with a digital ticket.",
+    "description": "{{brand}} makes intercity travel across Azerbaijan simple: compare departures, choose your seat and travel with a digital ticket.",
     "quickLinks": "Quick links",
     "aboutUs": "About us",
     "myAccount": "My account",
@@ -173,17 +165,16 @@
     "termsConditions": "Terms & conditions",
     "helpSupport": "Help & support",
     "faqs": "FAQs",
-    "copyright": "© {{year}} BakuBus. All rights reserved.",
-    "followOn": "BakuBus on {{network}}",
-    "payments": "Accepted payment methods"
+    "copyright": "© 2025 {{brand}}. All rights reserved.",
+    "payments": "Accepted payment methods",
+    "demo": "This is a portfolio project. The buses, timetables and payments are not real.",
+    "sourceCode": "Source code on GitHub"
   },
   "auth": {
     "signInTitle": "Welcome back",
     "signInSubtitle": "Sign in to manage your tickets.",
     "signUpTitle": "Create your account",
     "signUpSubtitle": "Book faster and keep all your tickets in one place.",
-    "continueWithGoogle": "Continue with Google",
-    "continueWithApple": "Continue with Apple",
     "or": "or use your email",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
@@ -220,9 +211,10 @@
       "emailTaken": "An account with this email already exists.",
       "invalidCredentials": "Incorrect email or password."
     },
-    "demoNote": "Demo project: accounts live only in your browser, and the social buttons sign you in as a demo traveler.",
+    "demoNote": "Demo project: accounts live only in this browser. The demo account needs no password.",
     "welcome": "Welcome, {{name}}!",
-    "signedOut": "You've been signed out."
+    "signedOut": "You've been signed out.",
+    "demo": "Try the demo account"
   },
   "tickets": {
     "title": "Reserve your ticket",
@@ -261,7 +253,7 @@
       "filteredTitle": "No trips match your filters",
       "filteredText": "Loosen the filters to see more departures.",
       "nextDay": "Show {{date}}",
-      "reverse": "Try {{from}} → {{to}}"
+      "reverse": "Try {{from}} – {{to}}"
     }
   },
   "booking": {
@@ -284,7 +276,8 @@
       "driver": "Driver",
       "seatAvailable": "Seat {{seat}}, available",
       "seatSelected": "Seat {{seat}}, selected",
-      "seatTaken": "Seat {{seat}}, taken"
+      "seatTaken": "Seat {{seat}}, taken",
+      "lost": "Just sold to someone else: {{seats}}. Please choose again."
     },
     "passengers": {
       "title": "Passenger details",
@@ -349,6 +342,10 @@
       "closedTitle": "Booking is closed for this trip",
       "closedText": "Bookings close 30 minutes before departure.",
       "findAnother": "Find another trip"
+    },
+    "failed": {
+      "closed": "Booking for this trip has just closed. You have not been charged.",
+      "seatUnavailable": "One of your seats has just been sold. You have not been charged."
     }
   },
   "ticket": {
@@ -403,12 +400,11 @@
     "cancelledToast": "Booking {{id}} cancelled. Your refund is on its way."
   },
   "about": {
-    "title": "About BakuBus",
+    "title": "About {{brand}}",
     "subtitle": "We make intercity travel in Azerbaijan simple, comfortable and transparent.",
     "story": {
-      "eyebrow": "Our story",
       "title": "Travel between cities should be effortless",
-      "p1": "BakuBus started with a simple idea: buying a bus ticket should take minutes, not queues. We bring timetables, prices and live seat maps from across the country into one place.",
+      "p1": "{{brand}} started with a simple idea: buying a bus ticket should take minutes, not queues. We bring timetables, prices and live seat maps from across the country into one place.",
       "p2": "From the capital to the mountain towns of Sheki and Gabala, our buses connect people every day. Whether you commute to Sumqayit or explore the north, you always see the real price and pick the exact seat you want."
     },
     "stats": {
@@ -418,9 +414,7 @@
       "classes": "Bus classes"
     },
     "values": {
-      "eyebrow": "What we care about",
-      "title1": "Built around",
-      "title2": "passengers",
+      "title": "Built around passengers",
       "safety": {
         "title": "Safety first",
         "text": "Modern, regularly inspected buses and experienced, licensed drivers on every route."
@@ -439,15 +433,13 @@
       }
     },
     "fleet": {
-      "eyebrow": "Our fleet",
-      "title1": "Choose your",
-      "title2": "comfort level",
-      "description": "Most routes run all three classes. Comfort costs about 30% more than Standard, and Premium about 70% more.",
+      "title": "Three bus classes",
       "standard": "Reliable everyday travel with air conditioning and USB charging.",
       "comfort": "More legroom and on-board Wi-Fi, plus complimentary snacks and drinks.",
       "premium": "Spacious 1 + 2 seating, entertainment screens and the quietest ride.",
-      "layout": "{{left}} + {{right}} seating",
-      "seats": "{{count}} seats"
+      "seats": "{{count}} seats",
+      "baseFare": "Base fare",
+      "priceDiff": "+{{percent}}% to the fare"
     }
   },
   "faq": {
@@ -467,7 +459,7 @@
     },
     "q4": {
       "q": "Which payment methods do you accept?",
-      "a": "Visa and Mastercard bank cards. Payments are encrypted and we never store your card details. (This demo project takes no real payments.)"
+      "a": "Visa and Mastercard bank cards. We never store your card details. (This demo project takes no real payments.)"
     },
     "q5": {
       "q": "When should I arrive at the station?",
@@ -508,7 +500,7 @@
       },
       "s3": {
         "title": "Payments",
-        "text": "Card payments are handled by a certified payment provider. BakuBus never sees or stores your full card number."
+        "text": "Card payments are handled by a certified payment provider. {{brand}} never sees or stores your full card number."
       },
       "s4": {
         "title": "Cookies and storage",
@@ -521,10 +513,10 @@
     },
     "terms": {
       "title": "Terms & conditions",
-      "subtitle": "The rules for using BakuBus.",
+      "subtitle": "The rules for using {{brand}}.",
       "s1": {
-        "title": "Using BakuBus",
-        "text": "BakuBus lets you search timetables and buy tickets for intercity bus trips. By using the service you agree to these terms."
+        "title": "Using {{brand}}",
+        "text": "{{brand}} lets you search timetables and buy tickets for intercity bus trips. By using the service you agree to these terms."
       },
       "s2": {
         "title": "Bookings and tickets",
@@ -553,5 +545,45 @@
     "text": "The page you're looking for doesn't exist or has moved.",
     "home": "Back to home",
     "tickets": "Find tickets"
+  },
+  "crash": {
+    "title": "This page didn't load",
+    "text": "Reload it to try again. Tickets you have already booked are safe.",
+    "reload": "Reload page"
+  },
+  "seo": {
+    "home": "Compare intercity buses across Azerbaijan, choose your seat on the plan and get a QR e-ticket. A portfolio demo: the tickets are not real.",
+    "tickets": {
+      "title": "Bus tickets in Azerbaijan: search and seat choice",
+      "description": "Search departures between ten cities of Azerbaijan, compare fares for a week ahead and choose exact seats. A portfolio demo: the tickets are not real."
+    },
+    "services": {
+      "title": "On-board services and amenities by bus class",
+      "description": "Seat choice, free cancellation up to 2 hours before departure, and what is on board in Standard, Comfort and Premium. A portfolio demo."
+    },
+    "about": "Ten cities, 90 routes and three bus classes on one map of Azerbaijan. A portfolio project built with React and TypeScript.",
+    "faq": "How to book, cancel or change a ticket, how much luggage to take and when to arrive at the station. Help for the {{brand}} portfolio demo.",
+    "privacy": "What the {{brand}} portfolio demo stores in your browser and how it uses this information.",
+    "terms": "Rules for booking, cancelling and boarding in the {{brand}} portfolio demo. Sample text for a demo project.",
+    "route": {
+      "title": "{{from}} – {{to}} bus: fares, timetable, travel time",
+      "description": "{{from}} – {{to}} by bus: {{facts}}. Fares by class, first and last departure. A portfolio demo: the tickets are not real."
+    }
+  },
+  "routePage": {
+    "title": "{{from}} – {{to}} bus",
+    "fares": {
+      "title": "Fares by class",
+      "description": "For one passenger, Monday to Thursday. From Friday to Sunday fares are up to 10% higher.",
+      "class": "Class",
+      "duration": "Travel time",
+      "seats": "Seats",
+      "price": "Fare"
+    },
+    "timetable": {
+      "title": "First and last bus",
+      "text": "The first bus leaves around {{first}} and the last around {{last}}. Times differ slightly from day to day, so choose a date to see the exact departures."
+    },
+    "related": "More routes"
   }
 }

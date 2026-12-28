@@ -1,39 +1,33 @@
 import i18n from 'i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
-import { SUPPORTED_LANGUAGES } from './lib/languages';
-import az from './locales/az.json';
-import en from './locales/en.json';
-import ru from './locales/ru.json';
+import type { Language } from './lib/languages';
+import { SITE_NAME } from './lib/site';
 
-// Keep <html lang> in sync for screen readers, hyphenation and search engines.
-const syncHtmlLang = () => {
-  document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
-};
+// Each catalogue is a separate chunk: visitors download only the language of the address they opened.
+const CATALOGUES = {
+  en: () => import('./locales/en.json'),
+  ru: () => import('./locales/ru.json'),
+  az: () => import('./locales/az.json'),
+} satisfies Record<Language, unknown>;
 
-void i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: {
-      en: { translation: en },
-      ru: { translation: ru },
-      az: { translation: az },
+/** Loads a language and makes it the active one. */
+export async function setUpLanguage(language: Language): Promise<void> {
+  const { default: translation } = await CATALOGUES[language]();
+
+  if (i18n.isInitialized) {
+    i18n.addResourceBundle(language, 'translation', translation);
+    await i18n.changeLanguage(language);
+    return;
+  }
+
+  await i18n.use(initReactI18next).init({
+    lng: language,
+    resources: { [language]: { translation } },
+    // No fallback is needed: a test makes sure that every catalogue has every key.
+    fallbackLng: false,
+    interpolation: {
+      escapeValue: false, // React already escapes
+      defaultVariables: { brand: SITE_NAME },
     },
-    supportedLngs: SUPPORTED_LANGUAGES,
-    // "en-US", "ru-RU", "az-AZ" … resolve to the base language instead of falling through to English.
-    nonExplicitSupportedLngs: true,
-    load: 'languageOnly',
-    fallbackLng: 'en',
-    interpolation: { escapeValue: false }, // React already escapes
-    detection: {
-      order: ['localStorage', 'navigator'],
-      lookupLocalStorage: 'bakubus:language',
-      caches: ['localStorage'],
-    },
-  })
-  .then(syncHtmlLang);
-
-i18n.on('languageChanged', syncHtmlLang);
-
-export default i18n;
+  });
+}

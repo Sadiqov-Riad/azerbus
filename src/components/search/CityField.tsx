@@ -1,8 +1,8 @@
 import { useId, useMemo, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LuMapPin } from 'react-icons/lu';
 import { cn } from '../../lib/cn';
 import { CITY_IDS, type CityId } from '../../lib/cities';
+import { SEARCH_LAYOUTS, type SearchLayout } from './search-layouts';
 
 interface CityFieldProps {
   label: string;
@@ -12,7 +12,7 @@ interface CityFieldProps {
   /** The city picked in the opposite field cannot be chosen again. */
   exclude?: CityId | '';
   invalid?: boolean;
-  className?: string;
+  layout: SearchLayout;
 }
 
 /** Lower-cases and strips diacritics so "sumqayit", "Sumqayıt" and "SUMQAYIT" all match. */
@@ -26,8 +26,9 @@ function fold(text: string): string {
 }
 
 /** Combobox (ARIA 1.2 list autocomplete) for picking one of the served cities. */
-export default function CityField({ label, placeholder, value, onChange, exclude, invalid, className }: CityFieldProps) {
+export default function CityField({ label, placeholder, value, onChange, exclude, invalid, layout }: CityFieldProps) {
   const { t } = useTranslation();
+  const styles = SEARCH_LAYOUTS[layout];
   const id = useId();
   const listId = `${id}-list`;
   // `null` means "not editing": the field shows the selected city's name.
@@ -102,42 +103,33 @@ export default function CityField({ label, placeholder, value, onChange, exclude
   };
 
   return (
-    <div
-      className={cn(
-        'relative rounded-2xl px-4 py-2.5 transition-colors focus-within:bg-neutral-50 focus-within:ring-2 focus-within:ring-brand-600/40 hover:bg-neutral-50',
-        invalid && 'ring-2 ring-red-400/70',
-        className,
-      )}
-    >
-      <label htmlFor={id} className="block text-xs font-semibold text-neutral-500">
+    <div className={cn(styles.field, invalid && 'ring-2 ring-red-500')}>
+      <label htmlFor={id} className={styles.label}>
         {label}
       </label>
-      <div className="mt-0.5 flex items-center gap-2">
-        <LuMapPin className="size-5 shrink-0 text-brand-600" aria-hidden />
-        <input
-          id={id}
-          type="text"
-          role="combobox"
-          autoComplete="off"
-          autoCapitalize="words"
-          spellCheck={false}
-          aria-expanded={open}
-          aria-controls={listId}
-          aria-autocomplete="list"
-          aria-invalid={invalid ? true : undefined}
-          aria-activedescendant={open && activeCity ? `${id}-${activeCity}` : undefined}
-          placeholder={placeholder}
-          value={text}
-          onChange={handleChange}
-          onFocus={(event) => {
-            event.currentTarget.select();
-            setOpen(true);
-          }}
-          onBlur={handleBlur}
-          onKeyDown={handleKeyDown}
-          className="w-full min-w-0 bg-transparent text-base font-semibold text-neutral-900 outline-none placeholder:font-medium placeholder:text-neutral-500"
-        />
-      </div>
+      <input
+        id={id}
+        type="text"
+        role="combobox"
+        autoComplete="off"
+        autoCapitalize="words"
+        spellCheck={false}
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-autocomplete="list"
+        aria-invalid={invalid ? true : undefined}
+        aria-activedescendant={open && activeCity ? `${id}-${activeCity}` : undefined}
+        placeholder={placeholder}
+        value={text}
+        onChange={handleChange}
+        onFocus={(event) => {
+          event.currentTarget.select();
+          setOpen(true);
+        }}
+        onBlur={handleBlur}
+        onKeyDown={handleKeyDown}
+        className={cn(styles.control, 'placeholder:text-base placeholder:font-normal placeholder:text-ink-500')}
+      />
 
       {open && (
         <ul
@@ -146,10 +138,10 @@ export default function CityField({ label, placeholder, value, onChange, exclude
           aria-label={label}
           // Keep focus in the input while an option is being clicked.
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-1.5 shadow-lift"
+          className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-md border border-ink-200 bg-surface p-1.5 shadow-lift"
         >
           {options.length === 0 ? (
-            <li className="px-3 py-3 text-sm text-neutral-500">{t('search.noCity')}</li>
+            <li className="px-3 py-3 text-sm text-ink-600">{t('search.noCity')}</li>
           ) : (
             options.map((city, index) => (
               <li
@@ -160,12 +152,11 @@ export default function CityField({ label, placeholder, value, onChange, exclude
                 onClick={() => choose(city)}
                 onMouseMove={() => setHighlight(index)}
                 className={cn(
-                  'flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-800',
-                  index === activeIndex && 'bg-brand-50 text-brand-800',
-                  city === value && 'font-semibold',
+                  'cursor-pointer rounded-sm px-3 py-2.5 font-medium text-ink-800',
+                  index === activeIndex && 'bg-mist text-ink-900',
+                  city === value && 'font-bold',
                 )}
               >
-                <LuMapPin className="size-4 shrink-0 text-neutral-400" aria-hidden />
                 {t(`cities.${city}`)}
               </li>
             ))

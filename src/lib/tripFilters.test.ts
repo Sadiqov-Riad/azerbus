@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterTrips, hasActiveFilters, NO_FILTERS, periodOf, sortTrips, toggle } from './tripFilters';
+import { filterTrips, hasActiveFilters, NO_FILTERS, parseTripView, periodOf, sortTrips, toggle, withTripView } from './tripFilters';
 import { getTrips } from './trips';
 
 const trips = ['2026-10-05', '2026-10-06', '2026-10-07'].flatMap((date) => getTrips('baku', 'ganja', date));
@@ -59,5 +59,26 @@ describe('toggle', () => {
     expect(toggle(list, 'b')).toEqual(['a', 'b']);
     expect(toggle(['a', 'b'], 'a')).toEqual(['b']);
     expect(list).toEqual(['a']);
+  });
+});
+
+describe('trip view in the URL', () => {
+  const search = 'from=baku&to=ganja';
+
+  it('round-trips sorting and filters without touching the search itself', () => {
+    const view = { sort: 'cheapest', classes: ['comfort', 'premium'], periods: ['night'] } as const;
+    const params = withTripView(new URLSearchParams(search), view);
+    expect(params.get('from')).toBe('baku');
+    expect(parseTripView(params)).toEqual(view);
+  });
+
+  it('keeps the URL clean for the default view', () => {
+    const params = new URLSearchParams(`${search}&sort=cheapest&class=comfort`);
+    expect(withTripView(params, { sort: 'earliest', ...NO_FILTERS }).toString()).toBe(search);
+  });
+
+  it('ignores unknown values', () => {
+    const params = new URLSearchParams('sort=random&class=vip,comfort&time=');
+    expect(parseTripView(params)).toEqual({ sort: 'earliest', classes: ['comfort'], periods: [] });
   });
 });

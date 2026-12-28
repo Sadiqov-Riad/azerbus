@@ -15,7 +15,7 @@ export default function TextField({ label, error, hint, trailing, className, ...
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-neutral-700">
+      <label htmlFor={id} className="mb-1.5 block font-medium text-ink-800">
         {label}
       </label>
       <div className="relative">
@@ -24,10 +24,10 @@ export default function TextField({ label, error, hint, trailing, className, ...
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? messageId : undefined}
           className={cn(
-            'h-11 w-full rounded-xl border bg-white px-3.5 text-base text-neutral-900 outline-none sm:text-sm transition-[border-color,box-shadow] placeholder:text-neutral-500',
+            'h-12 w-full rounded-md border bg-surface px-3.5 text-base text-ink-900 outline-none transition-[border-color,box-shadow] placeholder:text-ink-500',
             error
-              ? 'border-red-500 focus:ring-4 focus:ring-red-100'
-              : 'border-neutral-300 hover:border-neutral-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-100',
+              ? 'border-red-500 focus:ring-1 focus:ring-red-500'
+              : 'border-ink-400 hover:border-ink-600 focus:border-ink-900 focus:ring-1 focus:ring-ink-900',
             !!trailing && 'pr-12',
             className,
           )}
@@ -36,11 +36,11 @@ export default function TextField({ label, error, hint, trailing, className, ...
         {trailing && <div className="absolute inset-y-0 right-1 flex items-center">{trailing}</div>}
       </div>
       {error ? (
-        <p id={messageId} className="mt-1.5 text-xs font-medium text-red-600">
+        <p id={messageId} className="mt-1.5 text-sm font-medium text-red-700">
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="mt-1.5 text-xs text-neutral-500">
+        <p id={messageId} className="mt-1.5 text-sm text-ink-600">
           {hint}
         </p>
       ) : null}

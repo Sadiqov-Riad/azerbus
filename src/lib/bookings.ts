@@ -1,7 +1,7 @@
 import type { CityId } from './cities';
 import { combineDateTime } from './dates';
 import { createPersistentStore } from './storage';
-import { baseTakenSeats, type BusClass, type Trip } from './trips';
+import { allSeats, baseTakenSeats, getTrips, isBookable, type BusClass, type Trip } from './trips';
 
 export interface BookedPassenger {
   name: string;
@@ -9,7 +9,7 @@ export interface BookedPassenger {
 }
 
 export interface Booking {
-  /** Human friendly reference, e.g. "BB-7K2M9Q". */
+  /** Human friendly reference, e.g. "AB-7K2M9Q". */
   id: string;
   userId: string;
   tripId: string;
@@ -44,7 +44,7 @@ function isBooking(value: unknown): value is Booking {
 }
 
 export const bookingsStore = createPersistentStore<Booking[]>(
-  'bakubus:bookings',
+  'azerbus:bookings',
   [],
   (value): value is Booking[] => Array.isArray(value) && value.every(isBooking),
 );
@@ -54,7 +54,17 @@ const REF_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 export function createBookingRef(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(6));
-  return `BB-${Array.from(bytes, (byte) => REF_ALPHABET[byte % REF_ALPHABET.length]).join('')}`;
+  return `AB-${Array.from(bytes, (byte) => REF_ALPHABET[byte % REF_ALPHABET.length]).join('')}`;
+}
+
+export class BookingError extends Error {
+  code: 'closed' | 'seatUnavailable';
+
+  constructor(code: BookingError['code']) {
+    super(code);
+    this.name = 'BookingError';
+    this.code = code;
+  }
 }
 
 interface NewBooking {
@@ -64,7 +74,19 @@ interface NewBooking {
   contact: Booking['contact'];
 }
 
-export function addBooking({ userId, trip, passengers, contact }: NewBooking): Booking {
+/**
+ * Creates a booking, or throws a `BookingError`. The rules are enforced here, against the live store,
+ * because the UI may be minutes old: another tab can take the seat while the payment form is open.
+ */
+export function addBooking({ userId, trip, passengers, contact }: NewBooking, now: Date = new Date()): Booking {
+  if (!isBookable(trip, now)) throw new BookingError('closed');
+
+  const seats = new Set(passengers.map((passenger) => passenger.seat));
+  const onBoard = allSeats(trip.busClass);
+  const taken = takenSeats(trip, bookingsStore.get());
+  const available = [...seats].every((seat) => onBoard.includes(seat) && !taken.has(seat));
+  if (seats.size === 0 || seats.size !== passengers.length || !available) throw new BookingError('seatUnavailable');
+
   const booking: Booking = {
     id: createBookingRef(),
     userId,
@@ -86,10 +108,14 @@ export function addBooking({ userId, trip, passengers, contact }: NewBooking): B
   return booking;
 }
 
-export function cancelBooking(id: string): void {
-  bookingsStore.set(
-    bookingsStore.get().map((booking) => (booking.id === id ? { ...booking, status: 'cancelled' } : booking)),
-  );
+/** Cancels a booking; returns false when it does not exist or the cancellation window has closed. */
+export function cancelBooking(id: string, now: Date = new Date()): boolean {
+  const bookings = bookingsStore.get();
+  const target = bookings.find((booking) => booking.id === id);
+  if (!target || !canCancel(target, now)) return false;
+
+  bookingsStore.set(bookings.map((booking) => (booking === target ? { ...booking, status: 'cancelled' } : booking)));
+  return true;
 }
 
 // ── Seat availability ────────────────────────────────────────────────────────
@@ -106,6 +132,18 @@ export function takenSeats(trip: Trip, bookings: readonly Booking[]): Set<string
 
 export function seatsLeft(trip: Trip, bookings: readonly Booking[]): number {
   return trip.seatsTotal - takenSeats(trip, bookings).size;
+}
+
+/** The cheapest fare that can still be booked that day for the whole group; null when there is none. */
+export function lowestFare(
+  { from, to, date, passengers }: { from: CityId; to: CityId; date: string; passengers: number },
+  bookings: readonly Booking[],
+  now: Date = new Date(),
+): number | null {
+  const fares = getTrips(from, to, date)
+    .filter((trip) => isBookable(trip, now) && seatsLeft(trip, bookings) >= passengers)
+    .map((trip) => trip.price);
+  return fares.length > 0 ? Math.min(...fares) : null;
 }
 
 // ── Lifecycle ────────────────────────────────────────────────────────────────

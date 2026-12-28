@@ -17,7 +17,7 @@ export default function PasswordField(props: Omit<TextFieldProps, 'type' | 'trai
           onClick={() => setVisible((value) => !value)}
           aria-label={visible ? t('common.hidePassword') : t('common.showPassword')}
           aria-pressed={visible}
-          className="grid size-9 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800"
+          className="grid size-9 place-items-center rounded-md text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-800"
         >
           {visible ? <LuEyeOff className="size-5" aria-hidden /> : <LuEye className="size-5" aria-hidden />}
         </button>

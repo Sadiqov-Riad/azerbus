@@ -73,7 +73,7 @@ export default function SignIn({ onSuccess }: { onSuccess: (user: SessionUser) =
       />
 
       {formError && (
-        <p role="alert" className="flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
+        <p role="alert" className="flex items-center gap-2 rounded-md bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
           <LuCircleAlert className="size-4 shrink-0" aria-hidden />
           {formError}
         </p>

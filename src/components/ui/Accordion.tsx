@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { LuChevronDown } from 'react-icons/lu';
 import { cn } from '../../lib/cn';
@@ -14,7 +13,7 @@ export default function Accordion({ items }: { items: readonly AccordionItem[] }
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
-    <div className="divide-y divide-neutral-200 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-soft">
+    <div className="divide-y divide-ink-200 border-t-2 border-b border-t-ink-900">
       {items.map((item) => {
         const open = item.id === openId;
         const buttonId = `faq-button-${item.id}`;
@@ -22,38 +21,36 @@ export default function Accordion({ items }: { items: readonly AccordionItem[] }
 
         return (
           <div key={item.id}>
-            <h3>
+            <h2>
               <button
                 id={buttonId}
                 type="button"
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpenId(open ? null : item.id)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 sm:px-7"
+                className="flex w-full items-center justify-between gap-4 py-5 text-left text-lg font-bold text-ink-900 hover:underline"
               >
                 {item.question}
                 <LuChevronDown
-                  className={cn('size-5 shrink-0 text-neutral-400 transition-transform duration-300', open && 'rotate-180 text-brand-600')}
+                  className={cn('size-5 shrink-0 text-ink-600 transition-transform duration-300', open && 'rotate-180')}
                   aria-hidden
                 />
               </button>
-            </h3>
-            <AnimatePresence initial={false}>
-              {open && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: 'easeInOut' }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-5 pb-6 leading-relaxed text-pretty text-neutral-600 sm:px-7">{item.answer}</p>
-                </motion.div>
+            </h2>
+            {/* Closed answers stay in the page, so search engines can read them. */}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              className={cn(
+                'grid transition-[grid-template-rows,visibility] duration-300',
+                open ? 'grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
               )}
-            </AnimatePresence>
+            >
+              <div className="overflow-hidden">
+                <p className="max-w-[65ch] pb-6 text-pretty text-ink-600">{item.answer}</p>
+              </div>
+            </div>
           </div>
         );
       })}

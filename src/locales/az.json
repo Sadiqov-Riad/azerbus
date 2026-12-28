@@ -1,7 +1,6 @@
 {
   "meta": {
-    "title": "BakuBus — Azərbaycanda şəhərlərarası avtobus biletləri",
-    "siteName": "BakuBus"
+    "title": "{{brand}} — Azərbaycanda şəhərlərarası avtobus biletləri"
   },
   "common": {
     "skipToContent": "Məzmuna keç",
@@ -10,15 +9,18 @@
     "continue": "Davam et",
     "loading": "Yüklənir…",
     "language": "Dil",
+    "darkTheme": "Tünd mövzuya keç",
+    "lightTheme": "Açıq mövzuya keç",
     "openMenu": "Menyunu aç",
     "closeMenu": "Menyunu bağla",
     "mainNavigation": "Əsas naviqasiya",
     "perPassenger": "bir sərnişin üçün",
     "showPassword": "Şifrəni göstər",
-    "hidePassword": "Şifrəni gizlət"
+    "hidePassword": "Şifrəni gizlət",
+    "breadcrumbs": "Naviqasiya yolu",
+    "home": "Ana səhifə"
   },
   "nav": {
-    "home": "Ana səhifə",
     "about": "Haqqımızda",
     "tickets": "Biletlər",
     "services": "Xidmətlər",
@@ -26,7 +28,8 @@
     "signUp": "Qeydiyyat",
     "myTickets": "Biletlərim",
     "signOut": "Çıxış",
-    "accountMenu": "Hesab menyusu"
+    "accountMenu": "Hesab menyusu",
+    "help": "Kömək"
   },
   "cities": {
     "baku": "Bakı",
@@ -59,15 +62,11 @@
     }
   },
   "hero": {
-    "subtitle": "Avtobus biletlərinizi əldə edin",
-    "titleLead": "Səyahətiniz üçün",
-    "titleAccent": "ən yaxşı avtobusu tapın",
-    "lead": "Azərbaycan üzrə reysləri müqayisə edin, dəqiq yerinizi seçin və iki dəqiqədən az müddətdə elektron bilet əldə edin.",
-    "trust": {
-      "payment": "Təhlükəsiz ödəniş",
-      "eTicket": "Ani e-bilet",
-      "cancel": "Pulsuz ləğv"
-    }
+    "title": "Avtobusla Azərbaycan boyu"
+  },
+  "map": {
+    "destination": "Xəritədə təyinat şəhərini seçin",
+    "network": "{{brand}}-un birləşdirdiyi şəhərlərin xəritəsi"
   },
   "search": {
     "label": "Avtobus axtarışı",
@@ -87,25 +86,19 @@
       "sameCity": "Yola düşmə və təyinat şəhərləri fərqli olmalıdır.",
       "date": "Səyahət tarixini seçin.",
       "pastDate": "Səyahət tarixi keçmişdə ola bilməz."
-    }
+    },
+    "submitFrom": "Reyslər {{price}}-dan"
   },
   "routes": {
-    "eyebrow": "İndi populyardır",
-    "title1": "Ən çox axtarılan",
-    "title2": "marşrutlar",
-    "description": "Bu həftənin ən çox sifariş edilən istiqamətləri. Birini seçin və yerinizi tutun.",
-    "from": "Haradan",
-    "to": "Haraya",
-    "startingFrom": "Başlayaraq",
+    "title": "Populyar marşrutlar",
+    "description": "Qiymətlər Standart sinifdə bir sərnişin üçündür.",
+    "fromPrice": "{{price}}-dan",
     "daily_one": "gündə {{count}} reys",
     "daily_other": "gündə {{count}} reys",
-    "distance": "{{km}} km",
-    "reserve": "Yer bron et"
+    "distance": "{{km}} km"
   },
   "how": {
-    "eyebrow": "Necə işləyir",
-    "title1": "Yerinizi",
-    "title2": "3 sadə addımda bron edin",
+    "title": "Üç addımda yer bron edin",
     "step1": {
       "title": "Marşrutu axtarın",
       "text": "Hara və nə vaxt getdiyinizi bildirin. Biz bütün reysləri qiymət və boş yerlərlə göstəririk."
@@ -116,18 +109,15 @@
     },
     "step3": {
       "title": "Ödəyin və yola çıxın",
-      "text": "Təhlükəsiz ödəyin və QR kodlu elektron bilet əldə edin. Minərkən sadəcə telefonunuzda göstərin."
+      "text": "Kartla ödəyin və QR kodlu elektron bilet alın. Minərkən onu telefonunuzda göstərin."
     }
   },
   "services": {
-    "eyebrow": "Niyə BakuBus",
-    "title1": "Bizim",
-    "title2": "Xidmətlərimiz",
-    "description": "Bronlamadan minməyə qədər rahat səyahət üçün lazım olan hər şey.",
+    "title": "Xidmətlərimiz",
     "pageSubtitle": "Səyahətinizi asanlaşdırmaq üçün etdiyimiz hər şey.",
     "securePayment": {
-      "title": "Təhlükəsiz ödəniş",
-      "description": "Kartla şifrələnmiş ödəniş səhifəsində ödəyin. Kart məlumatlarınızı saxlamırıq."
+      "title": "Sadə ödəniş",
+      "description": "Bir qısa formada kartla ödəyin. Kart məlumatları saxlanılmır."
     },
     "refundPolicy": {
       "title": "Çevik geri qaytarma",
@@ -150,9 +140,11 @@
       "description": "Komfort və Premium avtobuslarda Wi-Fi, USB şarj, qəlyanaltı və əyləncə."
     },
     "onboard": {
-      "title1": "Avtobusda",
-      "title2": "imkanlar",
-      "description": "Təqdim olunanlar seçdiyiniz avtobus sinfindən asılıdır."
+      "title": "Avtobusdakı imkanlar",
+      "description": "Təqdim olunanlar seçdiyiniz avtobus sinfindən asılıdır.",
+      "included": "Var",
+      "notIncluded": "Yoxdur",
+      "amenity": "İmkan"
     }
   },
   "cta": {
@@ -161,7 +153,7 @@
     "button": "Bilet tap"
   },
   "footer": {
-    "description": "BakuBus Azərbaycan üzrə şəhərlərarası səyahəti asanlaşdırır: reysləri müqayisə edin, yerinizi seçin və rəqəmsal biletlə səyahət edin.",
+    "description": "{{brand}} Azərbaycan üzrə şəhərlərarası səyahəti asanlaşdırır: reysləri müqayisə edin, yerinizi seçin və rəqəmsal biletlə səyahət edin.",
     "quickLinks": "Sürətli keçidlər",
     "aboutUs": "Haqqımızda",
     "myAccount": "Hesabım",
@@ -173,17 +165,16 @@
     "termsConditions": "Şərtlər və qaydalar",
     "helpSupport": "Kömək və dəstək",
     "faqs": "Tez-tez verilən suallar",
-    "copyright": "© {{year}} BakuBus. Bütün hüquqlar qorunur.",
-    "followOn": "BakuBus — {{network}}",
-    "payments": "Qəbul edilən ödəniş üsulları"
+    "copyright": "© 2025 {{brand}}. Bütün hüquqlar qorunur.",
+    "payments": "Qəbul edilən ödəniş üsulları",
+    "demo": "Bu, portfolio layihəsidir. Avtobuslar, reys cədvəli və ödənişlər real deyil.",
+    "sourceCode": "GitHub-da mənbə kodu"
   },
   "auth": {
     "signInTitle": "Xoş gəlmisiniz",
     "signInSubtitle": "Biletlərinizi idarə etmək üçün daxil olun.",
     "signUpTitle": "Hesab yaradın",
     "signUpSubtitle": "Daha sürətli bron edin və bütün biletlərinizi bir yerdə saxlayın.",
-    "continueWithGoogle": "Google ilə davam et",
-    "continueWithApple": "Apple ilə davam et",
     "or": "və ya e-poçtla",
     "email": "E-poçt",
     "emailPlaceholder": "siz@example.com",
@@ -220,9 +211,10 @@
       "emailTaken": "Bu e-poçtla hesab artıq mövcuddur.",
       "invalidCredentials": "E-poçt və ya şifrə yanlışdır."
     },
-    "demoNote": "Demo layihə: hesablar yalnız brauzerinizdə saxlanılır, sosial şəbəkə düymələri isə sizi demo sərnişin kimi daxil edir.",
+    "demoNote": "Demo layihə: hesablar yalnız bu brauzerdə saxlanılır. Demo hesab üçün şifrə lazım deyil.",
     "welcome": "Xoş gəldiniz, {{name}}!",
-    "signedOut": "Hesabdan çıxdınız."
+    "signedOut": "Hesabdan çıxdınız.",
+    "demo": "Demo hesabla daxil ol"
   },
   "tickets": {
     "title": "Biletinizi bron edin",
@@ -261,7 +253,7 @@
       "filteredTitle": "Filtrlərə uyğun reys yoxdur",
       "filteredText": "Daha çox reys görmək üçün filtrləri yumşaldın.",
       "nextDay": "{{date}} göstər",
-      "reverse": "{{from}} → {{to}} cəhd edin"
+      "reverse": "{{from}} – {{to}} cəhd edin"
     }
   },
   "booking": {
@@ -284,7 +276,8 @@
       "driver": "Sürücü",
       "seatAvailable": "{{seat}} yeri, boş",
       "seatSelected": "{{seat}} yeri, seçilib",
-      "seatTaken": "{{seat}} yeri, tutulub"
+      "seatTaken": "{{seat}} yeri, tutulub",
+      "lost": "İndicə başqası aldı: {{seats}}. Zəhmət olmasa yenidən seçin."
     },
     "passengers": {
       "title": "Sərnişin məlumatları",
@@ -349,6 +342,10 @@
       "closedTitle": "Bu reys üçün bron bağlanıb",
       "closedText": "Bron hərəkətdən 30 dəqiqə əvvəl bağlanır.",
       "findAnother": "Başqa reys tap"
+    },
+    "failed": {
+      "closed": "Bu reys üçün bron indicə bağlandı. Sizdən ödəniş çıxılmayıb.",
+      "seatUnavailable": "Yerlərinizdən biri indicə satıldı. Sizdən ödəniş çıxılmayıb."
     }
   },
   "ticket": {
@@ -403,12 +400,11 @@
     "cancelledToast": "{{id}} nömrəli bron ləğv edildi. Geri ödəniş yoldadır."
   },
   "about": {
-    "title": "BakuBus haqqında",
+    "title": "{{brand}} haqqında",
     "subtitle": "Azərbaycanda şəhərlərarası səyahəti sadə, rahat və şəffaf edirik.",
     "story": {
-      "eyebrow": "Bizim hekayəmiz",
       "title": "Şəhərlər arasında səyahət zəhmətsiz olmalıdır",
-      "p1": "BakuBus sadə bir fikirlə başladı: avtobus bileti almaq növbələrdə deyil, dəqiqələr içində olmalıdır. Biz ölkə üzrə cədvəlləri, qiymətləri və canlı oturacaq sxemlərini bir yerdə toplayırıq.",
+      "p1": "{{brand}} sadə bir fikirlə başladı: avtobus bileti almaq növbələrdə deyil, dəqiqələr içində olmalıdır. Biz ölkə üzrə cədvəlləri, qiymətləri və canlı oturacaq sxemlərini bir yerdə toplayırıq.",
       "p2": "Paytaxtdan Şəki və Qəbələ kimi dağ şəhərlərinə qədər avtobuslarımız hər gün insanları bir-birinə bağlayır. İstər Sumqayıta işə gedin, istərsə də şimalı kəşf edin — həmişə real qiyməti görür və istədiyiniz yeri seçirsiniz."
     },
     "stats": {
@@ -418,9 +414,7 @@
       "classes": "Avtobus sinfi"
     },
     "values": {
-      "eyebrow": "Bizim üçün vacib olanlar",
-      "title1": "Hər şey",
-      "title2": "sərnişinlər üçün",
+      "title": "Hər şey sərnişinlər üçün",
       "safety": {
         "title": "Əvvəlcə təhlükəsizlik",
         "text": "Hər marşrutda müasir, müntəzəm yoxlanılan avtobuslar və təcrübəli, lisenziyalı sürücülər."
@@ -439,16 +433,14 @@
       }
     },
     "fleet": {
-      "eyebrow": "Avtobus parkımız",
-      "title1": "Rahatlıq səviyyənizi",
-      "title2": "seçin",
-      "description": "Əksər marşrutlarda üç sinfin hamısı fəaliyyət göstərir. Komfort Standartdan təxminən 30%, Premium isə təxminən 70% bahadır.",
+      "title": "Üç avtobus sinfi",
       "standard": "Kondisioner və USB şarj ilə etibarlı gündəlik səyahət.",
       "comfort": "Daha geniş ayaq yeri və avtobusda Wi-Fi, üstəlik pulsuz qəlyanaltı və içkilər.",
       "premium": "Geniş 1 + 2 oturacaq düzümü, əyləncə ekranları və ən sakit səyahət.",
-      "layout": "{{left}} + {{right}} oturacaq düzümü",
       "seats_one": "{{count}} yer",
-      "seats_other": "{{count}} yer"
+      "seats_other": "{{count}} yer",
+      "baseFare": "Əsas qiymət",
+      "priceDiff": "Qiymətə +{{percent}}%"
     }
   },
   "faq": {
@@ -468,7 +460,7 @@
     },
     "q4": {
       "q": "Hansı ödəniş üsullarını qəbul edirsiniz?",
-      "a": "Visa və Mastercard bank kartları. Ödənişlər şifrələnir və kart məlumatlarınızı saxlamırıq. (Bu demo layihədə real ödəniş aparılmır.)"
+      "a": "Visa və Mastercard bank kartları. Kart məlumatlarınızı saxlamırıq. (Bu demo layihədə real ödəniş aparılmır.)"
     },
     "q5": {
       "q": "Stansiyaya nə vaxt gəlməliyəm?",
@@ -509,7 +501,7 @@
       },
       "s3": {
         "title": "Ödənişlər",
-        "text": "Kart ödənişlərini sertifikatlı ödəniş provayderi emal edir. BakuBus kartınızın tam nömrəsini heç vaxt görmür və saxlamır."
+        "text": "Kart ödənişlərini sertifikatlı ödəniş provayderi emal edir. {{brand}} kartınızın tam nömrəsini heç vaxt görmür və saxlamır."
       },
       "s4": {
         "title": "Kuki və yaddaş",
@@ -522,10 +514,10 @@
     },
     "terms": {
       "title": "Şərtlər və qaydalar",
-      "subtitle": "BakuBus-dan istifadə qaydaları.",
+      "subtitle": "{{brand}}-dan istifadə qaydaları.",
       "s1": {
-        "title": "BakuBus-dan istifadə",
-        "text": "BakuBus şəhərlərarası avtobus reyslərinin cədvəlinə baxmağa və bilet almağa imkan verir. Xidmətdən istifadə etməklə bu şərtlərlə razılaşırsınız."
+        "title": "{{brand}}-dan istifadə",
+        "text": "{{brand}} şəhərlərarası avtobus reyslərinin cədvəlinə baxmağa və bilet almağa imkan verir. Xidmətdən istifadə etməklə bu şərtlərlə razılaşırsınız."
       },
       "s2": {
         "title": "Bronlar və biletlər",
@@ -554,5 +546,45 @@
     "text": "Axtardığınız səhifə mövcud deyil və ya köçürülüb.",
     "home": "Ana səhifəyə qayıt",
     "tickets": "Bilet tap"
+  },
+  "crash": {
+    "title": "Səhifə yüklənmədi",
+    "text": "Yenidən cəhd etmək üçün səhifəni yeniləyin. Aldığınız biletlər qorunur.",
+    "reload": "Səhifəni yenilə"
+  },
+  "seo": {
+    "home": "Azərbaycan üzrə şəhərlərarası avtobusları müqayisə edin, sxemdə yer seçin və QR kodlu bilet alın. Portfolio üçün demo: biletlər real deyil.",
+    "tickets": {
+      "title": "Azərbaycanda avtobus biletləri: axtarış və yer seçimi",
+      "description": "Azərbaycanın on şəhəri arasında reyslər, bir həftəlik qiymətlər və dəqiq yer seçimi. Portfolio üçün demo: biletlər real deyil."
+    },
+    "services": {
+      "title": "Avtobus sinifləri üzrə xidmətlər və rahatlıqlar",
+      "description": "Yer seçimi, yola düşməyə 2 saat qalana qədər pulsuz ləğv və Standart, Komfort, Premium siniflərində olan rahatlıqlar. Portfolio üçün demo."
+    },
+    "about": "Azərbaycanın bir xəritəsində on şəhər, 90 marşrut və üç avtobus sinfi. React və TypeScript ilə hazırlanmış portfolio layihəsi.",
+    "faq": "Bileti necə bron etmək, ləğv etmək və ya dəyişmək, nə qədər baqaj götürmək və vağzala nə vaxt gəlmək olar. {{brand}} demo layihəsi üzrə kömək.",
+    "privacy": "{{brand}} demo layihəsi brauzerinizdə nələri saxlayır və bu məlumatdan necə istifadə edir.",
+    "terms": "{{brand}} demo layihəsində bron, ləğv və minik qaydaları. Portfolio üçün nümunə mətn.",
+    "route": {
+      "title": "{{from}} – {{to}} avtobusu: qiymət, cədvəl, yol vaxtı",
+      "description": "{{from}} – {{to}} avtobusla: {{facts}}. Siniflər üzrə qiymətlər, ilk və son reys. Portfolio üçün demo: biletlər real deyil."
+    }
+  },
+  "routePage": {
+    "title": "{{from}} – {{to}} avtobusu",
+    "fares": {
+      "title": "Siniflər üzrə qiymətlər",
+      "description": "Bir sərnişin üçün, bazar ertəsindən cümə axşamına qədər. Cümədən bazara qədər qiymətlər 10%-ə qədər yüksəkdir.",
+      "class": "Sinif",
+      "duration": "Yol vaxtı",
+      "seats": "Yer",
+      "price": "Qiymət"
+    },
+    "timetable": {
+      "title": "İlk və son reys",
+      "text": "İlk avtobus saat {{first}}, sonuncusu isə saat {{last}} radələrində yola düşür. Vaxtlar günə görə bir az dəyişir, dəqiq reysləri tarixi seçəndən sonra görəcəksiniz."
+    },
+    "related": "Digər marşrutlar"
   }
 }

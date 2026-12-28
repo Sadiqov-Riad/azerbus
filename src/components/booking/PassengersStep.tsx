@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LuArrowLeft, LuArrowRight } from 'react-icons/lu';
+import { LuArrowLeft } from 'react-icons/lu';
 import { useFocusFirstInvalid } from '../../hooks/useFocusFirstInvalid';
 import { isValidEmail, isValidName, isValidPhone } from '../../lib/validation';
 import Button from '../ui/Button';
@@ -61,16 +61,16 @@ export default function PassengersStep({
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate aria-labelledby="passengers-step-title">
-      <h2 id="passengers-step-title" className="text-xl font-bold tracking-tight text-neutral-900">
+      <h2 id="passengers-step-title" className="text-2xl font-extrabold tracking-tight text-ink-900">
         {t('booking.passengers.title')}
       </h2>
 
       <div className="mt-6 space-y-5">
         {seats.map((seat, index) => (
-          <fieldset key={seat} className="rounded-2xl border border-neutral-200 p-4 sm:p-5">
-            <legend className="flex items-center gap-2 px-2 text-sm font-bold text-neutral-900">
+          <fieldset key={seat} className="rounded-md border border-ink-300 p-4 sm:p-5">
+            <legend className="flex items-center gap-2 px-2 text-sm font-bold text-ink-900">
               {t('booking.passengers.passenger', { number: index + 1 })}
-              <span className="rounded-md bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-700 tabular-nums">
+              <span className="rounded-sm bg-ink-900 px-2 pt-1 pb-0.5 text-sm leading-none font-bold text-on-ink tabular-nums">
                 {t('booking.passengers.seat', { seat })}
               </span>
             </legend>
@@ -89,8 +89,8 @@ export default function PassengersStep({
           </fieldset>
         ))}
 
-        <fieldset className="rounded-2xl border border-neutral-200 p-4 sm:p-5">
-          <legend className="px-2 text-sm font-bold text-neutral-900">{t('booking.passengers.contactTitle')}</legend>
+        <fieldset className="rounded-md border border-ink-300 p-4 sm:p-5">
+          <legend className="px-2 text-sm font-bold text-ink-900">{t('booking.passengers.contactTitle')}</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField
               label={t('booking.passengers.email')}
@@ -120,18 +120,17 @@ export default function PassengersStep({
               error={errors.phone}
             />
           </div>
-          <p className="mt-3 text-xs text-neutral-500">{t('booking.passengers.note')}</p>
+          <p className="mt-3 text-sm text-ink-500">{t('booking.passengers.note')}</p>
         </fieldset>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-100 pt-6">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink-100 pt-6">
         <Button variant="ghost" size="lg" onClick={onBack}>
           <LuArrowLeft className="size-5" aria-hidden />
           {t('common.back')}
         </Button>
         <Button type="submit" size="lg">
           {t('common.continue')}
-          <LuArrowRight className="size-5" aria-hidden />
         </Button>
       </div>
     </form>

@@ -22,29 +22,33 @@ export default function Stepper({ labels, current, onSelect }: StepperProps) {
               disabled={!done}
               onClick={() => onSelect(index)}
               aria-current={active ? 'step' : undefined}
-              className="flex items-center gap-2.5 rounded-full disabled:cursor-default"
+              className="flex items-center gap-2.5 rounded-sm disabled:cursor-default"
             >
               <span
                 className={cn(
-                  'grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors',
-                  done && 'bg-brand-600 text-white',
-                  active && 'bg-brand-600 text-white ring-4 ring-brand-100',
-                  !done && !active && 'bg-neutral-200 text-neutral-500',
+                  'grid size-9 shrink-0 place-items-center rounded-full border-4 pt-0.5 text-base leading-none font-bold transition-colors',
+                  done && 'border-brand-600 bg-brand-600 text-white',
+                  active && 'border-route bg-surface text-ink-900',
+                  !done && !active && 'border-ink-300 bg-surface text-ink-600',
                 )}
               >
                 {done ? <LuCheck className="size-4" aria-hidden /> : index + 1}
               </span>
               <span
                 className={cn(
-                  'text-sm font-semibold',
-                  active ? 'text-neutral-900' : 'hidden text-neutral-500 sm:block',
+                  'font-semibold',
+                  active ? 'text-ink-900' : 'text-ink-500 max-sm:sr-only',
                 )}
               >
                 {label}
               </span>
             </button>
             {index < labels.length - 1 && (
-              <span className={cn('h-0.5 flex-1 rounded-full transition-colors', done ? 'bg-brand-600' : 'bg-neutral-200')} aria-hidden />
+              <span className="h-1 flex-1 bg-ink-200" aria-hidden>
+                <span
+                  className={cn('block h-full origin-left bg-route transition-transform duration-500 ease-out', !done && 'scale-x-0')}
+                />
+              </span>
             )}
           </li>
         );

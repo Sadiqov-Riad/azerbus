@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -42,16 +42,16 @@ function ModalPanel({ onClose, title, description, size = 'md', children }: Omit
   }, [onClose]);
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4 print:hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <div className="absolute inset-0 bg-neutral-950/55 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-scrim/60" onClick={onClose} aria-hidden />
 
-      <motion.div
+      <m.div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
@@ -63,7 +63,7 @@ function ModalPanel({ onClose, title, description, size = 'md', children }: Omit
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          'relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-lift outline-none sm:rounded-3xl',
+          'relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-xl bg-surface shadow-lift outline-none sm:rounded-xl',
           size === 'md' ? 'sm:max-w-md' : 'sm:max-w-sm',
         )}
       >
@@ -71,25 +71,25 @@ function ModalPanel({ onClose, title, description, size = 'md', children }: Omit
           type="button"
           onClick={onClose}
           aria-label={t('common.close')}
-          className="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+          className="absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900"
         >
           <LuX className="size-5" aria-hidden />
         </button>
 
         <div className="overflow-y-auto overscroll-contain p-6 sm:p-8">
           <div className="mb-6 pr-8">
-            <h2 id={titleId} className="text-2xl font-bold tracking-tight text-neutral-900">
+            <h2 id={titleId} className="text-2xl font-bold tracking-tight text-ink-900">
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1.5 text-sm text-neutral-600">
+              <p id={descriptionId} className="mt-1.5 text-sm text-ink-600">
                 {description}
               </p>
             )}
           </div>
           {children}
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

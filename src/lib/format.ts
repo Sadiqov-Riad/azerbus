@@ -1,15 +1,17 @@
 import type { TFunction } from 'i18next';
 import { parseISODate } from './dates';
-import { LOCALE_TAGS, type Language } from './languages';
+import type { Language } from './languages';
 
 const NBSP = ' ';
 
+/**
+ * "13 ₼" or "8.50 ₼" (a comma in Russian and Azerbaijani): the qapik are left out only when there are
+ * none. Written by hand for the same reason as the dates below: Chrome writes Azerbaijani numbers with
+ * a point and Node with a comma, so the page would not match the HTML made at build time.
+ */
 export function formatPrice(amount: number, language: Language): string {
-  const number = new Intl.NumberFormat(LOCALE_TAGS[language], {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-  return `${number}${NBSP}AZN`;
+  const number = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+  return `${language === 'en' ? number : number.replace('.', ',')}${NBSP}₼`;
 }
 
 // ── Dates ────────────────────────────────────────────────────────────────────

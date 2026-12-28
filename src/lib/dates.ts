@@ -1,7 +1,11 @@
 /**
- * Date helpers. Trips are addressed by a local calendar date (`YYYY-MM-DD`) and a
- * local wall-clock time (`HH:mm`), so nothing here goes through UTC.
+ * Date helpers. Trips are addressed by a calendar date (`YYYY-MM-DD`) and a wall-clock time
+ * (`HH:mm`) *in Azerbaijan*, whatever time zone the visitor's device is in. Only `todayISO` and
+ * `combineDateTime` relate those to real instants, so they are the only ones that know the offset.
  */
+
+/** Azerbaijan is UTC+4 all year round (daylight saving time was abolished in 2016). */
+const BAKU_UTC_OFFSET_MIN = 4 * 60;
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -20,8 +24,9 @@ export function parseISODate(iso: string): Date | null {
   return toISODate(date) === iso ? date : null;
 }
 
+/** Today's calendar date in Azerbaijan. */
 export function todayISO(now: Date = new Date()): string {
-  return toISODate(now);
+  return new Date(now.getTime() + BAKU_UTC_OFFSET_MIN * 60_000).toISOString().slice(0, 10);
 }
 
 export function addDays(iso: string, days: number): string {
@@ -41,9 +46,8 @@ export function minutesToTime(total: number): string {
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
 }
 
-/** Combines a calendar date and a wall-clock time into a local Date. */
+/** The instant at which clocks in Azerbaijan show the given date and time. */
 export function combineDateTime(iso: string, time: string): Date {
-  const date = parseISODate(iso) ?? new Date();
-  date.setHours(0, timeToMinutes(time), 0, 0);
-  return date;
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day, 0, timeToMinutes(time) - BAKU_UTC_OFFSET_MIN));
 }

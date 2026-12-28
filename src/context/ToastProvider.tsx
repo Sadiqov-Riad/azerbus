@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuCircleAlert, LuCircleCheck, LuInfo, LuX } from 'react-icons/lu';
@@ -49,14 +49,13 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
       >
         <AnimatePresence initial={false}>
           {toasts.map((toast) => (
-            <motion.div
+            <m.div
               key={toast.id}
-              layout
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ duration: 0.22 }}
-              className="pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl bg-neutral-900 py-3 pr-2 pl-4 text-sm font-medium text-white shadow-lift"
+              className="pointer-events-auto flex max-w-md items-center gap-3 rounded-lg bg-night py-3 dark:ring-1 dark:ring-white/20 pr-2 pl-4 text-sm font-medium text-white shadow-lift"
             >
               {ICONS[toast.tone]}
               <span className="flex-1">{toast.message}</span>
@@ -64,11 +63,11 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
                 type="button"
                 onClick={() => dismiss(toast.id)}
                 aria-label={t('common.close')}
-                className="grid size-8 place-items-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="grid size-8 place-items-center rounded-md text-ink-400 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <LuX className="size-4" aria-hidden />
               </button>
-            </motion.div>
+            </m.div>
           ))}
         </AnimatePresence>
       </div>

@@ -43,13 +43,13 @@ function isStoredUser(value: unknown): value is StoredUser {
 }
 
 const usersStore = createPersistentStore<StoredUser[]>(
-  'bakubus:users',
+  'azerbus:users',
   [],
   (value): value is StoredUser[] => Array.isArray(value) && value.every(isStoredUser),
 );
 
 const sessionStore = createPersistentStore<string | null>(
-  'bakubus:session',
+  'azerbus:session',
   null,
   (value): value is string | null => value === null || typeof value === 'string',
 );
@@ -141,7 +141,7 @@ export async function signIn(emailInput: string, password: string): Promise<Sess
   return toSessionUser(user);
 }
 
-export const DEMO_EMAIL = 'demo@bakubus.example';
+export const DEMO_EMAIL = 'demo@azerbus.example';
 
 /** One-click account for people who just want to try the booking flow. */
 export function signInAsDemo(): SessionUser {

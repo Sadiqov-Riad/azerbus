@@ -7,7 +7,7 @@ import { useLanguage } from './useLanguage';
 /** Locale-aware formatters bound to the current UI language. */
 export function useFormat() {
   const { t } = useTranslation();
-  const { language } = useLanguage();
+  const language = useLanguage();
 
   return useMemo(
     () => ({

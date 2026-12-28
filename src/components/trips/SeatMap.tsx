@@ -54,11 +54,11 @@ export default function SeatMap({ busClass, taken, selected, onToggle }: SeatMap
         aria-label={label}
         onClick={() => onToggle(id)}
         className={cn(
-          'grid place-items-center rounded-xl border-2 text-xs font-bold transition-all duration-150',
+          'grid place-items-center rounded-md border-2 pt-0.5 text-sm font-bold transition-[color,background-color,border-color,scale] enabled:active:scale-90',
           SEAT_SIZE,
-          isTaken && 'cursor-not-allowed border-neutral-200 bg-neutral-200 text-neutral-400',
-          isSelected && 'scale-105 border-brand-600 bg-brand-600 text-white shadow-brand',
-          !isTaken && !isSelected && 'border-neutral-300 bg-white text-neutral-600 hover:border-brand-400 hover:bg-brand-50 active:scale-95',
+          isTaken && 'cursor-not-allowed border-ink-200 bg-ink-200 text-ink-400',
+          isSelected && 'animate-pop border-brand-600 bg-brand-600 text-white',
+          !isTaken && !isSelected && 'border-ink-400 bg-surface text-ink-700 hover:border-ink-900 hover:text-ink-900',
         )}
       >
         {isTaken ? <LuX className="size-4" aria-hidden /> : letter}
@@ -68,10 +68,10 @@ export default function SeatMap({ busClass, taken, selected, onToggle }: SeatMap
 
   return (
     <div>
-      <div className="mx-auto w-fit rounded-[2.75rem] border-2 border-neutral-300 bg-neutral-50 px-5 pt-4 pb-6">
-        <div className="mb-4 flex items-center justify-between gap-6 border-b border-dashed border-neutral-300 pb-4">
-          <span className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">{t('booking.seats.front')}</span>
-          <span className="flex items-center gap-2 text-xs font-medium text-neutral-500">
+      <div className="mx-auto w-fit rounded-[2.75rem] border-2 border-ink-900 bg-surface px-5 pt-4 pb-6">
+        <div className="mb-4 flex items-center justify-between gap-6 border-b border-ink-200 pb-4">
+          <span className="text-sm font-medium text-ink-600">{t('booking.seats.front')}</span>
+          <span className="flex items-center gap-2 text-sm font-medium text-ink-500">
             <SteeringWheel />
             {t('booking.seats.driver')}
           </span>
@@ -81,7 +81,7 @@ export default function SeatMap({ busClass, taken, selected, onToggle }: SeatMap
           {rows.map((row) => (
             <div key={row} className="flex items-center justify-center gap-2">
               <div className="flex gap-2">{leftSlots.map((letter, index) => renderSeat(row, letter, index))}</div>
-              <span aria-hidden className="w-5 text-center text-[11px] font-semibold text-neutral-500 tabular-nums">
+              <span aria-hidden className="w-5 text-center text-[11px] font-semibold text-ink-500 tabular-nums">
                 {row}
               </span>
               <div className="flex gap-2">{right.map((letter, index) => renderSeat(row, letter, index))}</div>
@@ -90,17 +90,17 @@ export default function SeatMap({ busClass, taken, selected, onToggle }: SeatMap
         </div>
       </div>
 
-      <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-medium text-neutral-600">
+      <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink-700">
         <li className="flex items-center gap-2">
-          <span className="size-4 rounded-md border-2 border-neutral-300 bg-white" aria-hidden />
+          <span className="size-4 rounded-sm border-2 border-ink-300 bg-surface" aria-hidden />
           {t('booking.seats.available')}
         </li>
         <li className="flex items-center gap-2">
-          <span className="size-4 rounded-md border-2 border-brand-600 bg-brand-600" aria-hidden />
+          <span className="size-4 rounded-sm border-2 border-brand-600 bg-brand-600" aria-hidden />
           {t('booking.seats.chosen')}
         </li>
         <li className="flex items-center gap-2">
-          <span className="size-4 rounded-md border-2 border-neutral-200 bg-neutral-200" aria-hidden />
+          <span className="size-4 rounded-sm border-2 border-ink-200 bg-ink-200" aria-hidden />
           {t('booking.seats.taken')}
         </li>
       </ul>

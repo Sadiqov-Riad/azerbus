@@ -2,7 +2,9 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { LuCircleAlert } from 'react-icons/lu';
 import { useFocusFirstInvalid } from '../../hooks/useFocusFirstInvalid';
+import { useLanguage } from '../../hooks/useLanguage';
 import { AuthError, signUp, type SessionUser } from '../../lib/auth';
+import { localizedPath } from '../../lib/languages';
 import { isValidEmail, isValidName, MIN_PASSWORD_LENGTH } from '../../lib/validation';
 import Button from '../ui/Button';
 import PasswordField from '../ui/PasswordField';
@@ -15,6 +17,7 @@ const INITIAL = { firstName: '', lastName: '', email: '', password: '', confirmP
 
 export default function SignUp({ onSuccess }: { onSuccess: (user: SessionUser) => void }) {
   const { t } = useTranslation();
+  const language = useLanguage();
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState(INITIAL);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -122,7 +125,7 @@ export default function SignUp({ onSuccess }: { onSuccess: (user: SessionUser) =
       />
 
       <div>
-        <label className="flex items-start gap-2.5 text-sm text-neutral-600">
+        <label className="flex items-start gap-2.5 text-sm text-ink-600">
           <input
             type="checkbox"
             checked={acceptedTerms}
@@ -131,23 +134,24 @@ export default function SignUp({ onSuccess }: { onSuccess: (user: SessionUser) =
               setErrors((current) => ({ ...current, terms: undefined }));
             }}
             aria-invalid={errors.terms ? true : undefined}
-            className="mt-0.5 size-4 shrink-0 rounded border-neutral-300 accent-brand-600"
+            aria-describedby={errors.terms ? 'terms-error' : undefined}
+            className="mt-0.5 size-4 shrink-0 rounded border-ink-400 accent-ink-900"
           />
           <span>
             <Trans
               i18nKey="auth.agree"
               components={{
-                terms: <a href="/terms" target="_blank" rel="noopener" className="font-medium text-brand-700 hover:underline" />,
-                privacy: <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-brand-700 hover:underline" />,
+                terms: <a href={localizedPath(language, '/terms')} target="_blank" rel="noopener" className="font-medium text-ink-900 underline underline-offset-2" />,
+                privacy: <a href={localizedPath(language, '/privacy')} target="_blank" rel="noopener" className="font-medium text-ink-900 underline underline-offset-2" />,
               }}
             />
           </span>
         </label>
-        {errors.terms && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.terms}</p>}
+        {errors.terms && <p id="terms-error" className="mt-1.5 text-sm font-medium text-red-700">{errors.terms}</p>}
       </div>
 
       {formError && (
-        <p role="alert" className="flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
+        <p role="alert" className="flex items-center gap-2 rounded-md bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
           <LuCircleAlert className="size-4 shrink-0" aria-hidden />
           {formError}
         </p>

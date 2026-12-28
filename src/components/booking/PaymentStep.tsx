@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LuArrowLeft, LuCreditCard, LuLock, LuUserRound } from 'react-icons/lu';
+import { LuArrowLeft, LuCreditCard, LuUserRound } from 'react-icons/lu';
 import { useFocusFirstInvalid } from '../../hooks/useFocusFirstInvalid';
 import { useFormat } from '../../hooks/useFormat';
 import {
@@ -75,7 +75,10 @@ export default function PaymentStep({ amount, cardholderName, signedIn, onSignIn
     }
     // Nothing is sent anywhere: the delay just gives the demo a realistic "processing" moment.
     setProcessing(true);
-    timer.current = window.setTimeout(onPaid, PROCESSING_MS);
+    timer.current = window.setTimeout(() => {
+      setProcessing(false);
+      onPaid();
+    }, PROCESSING_MS);
   };
 
   if (!signedIn) {
@@ -104,20 +107,14 @@ export default function PaymentStep({ amount, cardholderName, signedIn, onSignIn
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate aria-labelledby="payment-step-title">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="payment-step-title" className="text-xl font-bold tracking-tight text-neutral-900">
-          {t('booking.payment.title')}
-        </h2>
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
-          <LuLock className="size-3.5" aria-hidden />
-          SSL
-        </span>
-      </div>
+      <h2 id="payment-step-title" className="text-2xl font-extrabold tracking-tight text-ink-900">
+        {t('booking.payment.title')}
+      </h2>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-amber-50 p-4 text-amber-900 ring-1 ring-amber-200">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-amber-50 p-4 text-amber-900 ring-1 ring-amber-200">
         <div className="min-w-0 flex-1 basis-56">
           <p className="text-sm font-bold">{t('booking.payment.demoTitle')}</p>
-          <p className="mt-1 text-xs leading-relaxed text-amber-800">{t('booking.payment.demoText')}</p>
+          <p className="mt-1 text-sm leading-relaxed text-amber-800">{t('booking.payment.demoText')}</p>
         </div>
         <Button type="button" size="sm" variant="secondary" onClick={fillTestCard} disabled={processing}>
           <LuCreditCard className="size-4" aria-hidden />
@@ -176,7 +173,7 @@ export default function PaymentStep({ amount, cardholderName, signedIn, onSignIn
         />
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-100 pt-6">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink-100 pt-6">
         <Button variant="ghost" size="lg" onClick={onBack} disabled={processing}>
           <LuArrowLeft className="size-5" aria-hidden />
           {t('common.back')}

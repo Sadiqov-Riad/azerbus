@@ -38,10 +38,14 @@ describe('formatDate', () => {
 });
 
 describe('formatPrice', () => {
-  it('always shows two decimals and the currency code', () => {
-    expect(formatPrice(9.5, 'en').replace(/\s/g, ' ')).toBe('9.50 AZN');
-    expect(formatPrice(1234, 'en').replace(/\s/g, ' ')).toBe('1,234.00 AZN');
-    expect(formatPrice(9.5, 'ru').replace(/\s/g, ' ')).toBe('9,50 AZN');
+  it('shows qapik only when there are some', () => {
+    expect(formatPrice(9.5, 'en').replace(/\s/g, ' ')).toBe('9.50 ₼');
+    expect(formatPrice(13, 'en').replace(/\s/g, ' ')).toBe('13 ₼');
+  });
+
+  it('writes a decimal comma in Russian and Azerbaijani, whatever the browser knows about them', () => {
+    expect(formatPrice(9.5, 'ru').replace(/\s/g, ' ')).toBe('9,50 ₼');
+    expect(formatPrice(9.5, 'az').replace(/\s/g, ' ')).toBe('9,50 ₼');
   });
 });
 
